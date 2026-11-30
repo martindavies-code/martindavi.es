@@ -2184,17 +2184,19 @@ describe('Nav touch targets (680px and up)', () => {
   });
 });
 
-describe('MD-05 Consultancy (Token Effort Ltd) regressions', () => {
+describe('MD-05 Consultancy (Token Effort) regressions', () => {
   test('consultancy.html exists with deadpan Token Effort copy, click-to-play facade, and zero initial iframes', () => {
     const html = fs.readFileSync(path.resolve(process.cwd(), 'consultancy.html'), 'utf8');
     assert.match(html, /PAGE 05\/06 \/\/ CONSULTANCY/);
     assert.match(html, /data-cat="MJD-005"/);
     assert.match(html, /05 \/\/ CONSULTANCY/);
-    assert.match(html, /Token Effort Ltd/);
+    assert.match(html, /Token Effort/);
     assert.match(html, /Alistair Johnston/);
     assert.match(html, /data-video-id="Nizwz-Uv8tI"/);
     assert.doesNotMatch(html, /<iframe/i);
     assert.doesNotMatch(html, /\u2014/);
+    assert.doesNotMatch(html, /Token Effort Ltd/);
+    assert.doesNotMatch(html, /We advise FTSE 100|serving FTSE 100/i);
     assert.doesNotMatch(html, /\bspoof\b|\bparody consultancy\b|\bfake consultancy\b|\bjoke firm\b/i);
   });
 

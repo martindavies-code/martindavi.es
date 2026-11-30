@@ -1515,7 +1515,7 @@ main {
   color: var(--bg-primary);
 }
 
-/* --- Section 05: Consultancy (Token Effort Ltd) --- */
+/* --- Section 05: Consultancy (Token Effort) --- */
 .consultancy-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
