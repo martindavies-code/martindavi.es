@@ -1049,7 +1049,7 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
     await copyBtnErr.dispatch('click');
   });
 
-  test('initKeyboardNavigation covers 1-5 keys, lowercase t, modifier keys and editable targets', () => {
+  test('initKeyboardNavigation covers 1-6 keys, lowercase t, modifier keys and editable targets', () => {
     const doc = createMockDocument();
     let navigatedTo = '';
     const mockWin = {
@@ -1089,8 +1089,12 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
     mockWin.dispatch('keydown', { key: '4', target: { tagName: 'DIV' } });
     assert.equal(navigatedTo, './playlists');
 
-    // Press '5' -> should navigate to ./contact
+    // Press '5' -> should navigate to ./consultancy
     mockWin.dispatch('keydown', { key: '5', target: { tagName: 'DIV' } });
+    assert.equal(navigatedTo, './consultancy');
+
+    // Press '6' -> should navigate to ./contact
+    mockWin.dispatch('keydown', { key: '6', target: { tagName: 'DIV' } });
     assert.equal(navigatedTo, './contact');
 
     // Press 'T' and 't' -> should toggle theme
@@ -1682,7 +1686,7 @@ describe('Stage 7: CSS Architecture & Mobile Viewport Boundary Regression', () =
 });
 
 describe('Stage 8: Regression Suite for Audit Priorities 1-5', () => {
-  const htmlFiles = ['index.html', 'experiments.html', 'wrong-martin.html', 'playlists.html', 'contact.html'];
+  const htmlFiles = ['index.html', 'experiments.html', 'wrong-martin.html', 'playlists.html', 'consultancy.html', 'contact.html'];
 
   function calcLuminance(r, g, b) {
     const [rs, gs, bs] = [r, g, b].map(c => {
@@ -1710,7 +1714,7 @@ describe('Stage 8: Regression Suite for Audit Priorities 1-5', () => {
   }
 
   describe('Priority 1: Responsive Header & Navigation', () => {
-    test('all 5 HTML pages contain all 5 catalogue navigation links', () => {
+    test('all 6 HTML pages contain all 6 catalogue navigation links', () => {
       for (const file of htmlFiles) {
         const filePath = path.resolve(process.cwd(), file);
         const content = fs.readFileSync(filePath, 'utf8');
@@ -1719,7 +1723,8 @@ describe('Stage 8: Regression Suite for Audit Priorities 1-5', () => {
         assert.match(content, /href="\.\/experiments"[^>]*class="nav-link/, `${file} missing MD-02 experiments link`);
         assert.match(content, /href="\.\/wrong-martin"[^>]*class="nav-link/, `${file} missing MD-03 wrong-martin link`);
         assert.match(content, /href="\.\/playlists"[^>]*class="nav-link/, `${file} missing MD-04 playlists link`);
-        assert.match(content, /href="\.\/contact"[^>]*class="nav-link/, `${file} missing MD-05 contact link`);
+        assert.match(content, /href="\.\/consultancy"[^>]*class="nav-link/, `${file} missing MD-05 consultancy link`);
+        assert.match(content, /href="\.\/contact"[^>]*class="nav-link/, `${file} missing MD-06 contact link`);
       }
     });
 
@@ -1731,7 +1736,7 @@ describe('Stage 8: Regression Suite for Audit Priorities 1-5', () => {
       assert.match(cssContent, /\.chassis-header\s*\{[^}]*display:\s*flex;/);
       assert.match(cssContent, /\.chassis-header\s*\{[^}]*flex-wrap:\s*wrap;/);
 
-      // Chassis nav wraps so all five destinations remain discoverable
+      // Chassis nav wraps so all six destinations remain discoverable
       assert.match(cssContent, /\.chassis-nav\s*\{[^}]*flex-wrap:\s*wrap;/);
       assert.doesNotMatch(cssContent, /\.chassis-nav\s*\{[^}]*overflow-x:\s*auto;[^}]*scrollbar-width:\s*none;/);
     });
@@ -1779,7 +1784,7 @@ describe('Stage 8: Regression Suite for Audit Priorities 1-5', () => {
   });
 
   describe('Priority 3: Accessible Keyboard Navigation & Skip Links', () => {
-    test('all 5 HTML pages include skip-to-main-content link and accessible main landmark', () => {
+    test('all 6 HTML pages include skip-to-main-content link and accessible main landmark', () => {
       for (const file of htmlFiles) {
         const filePath = path.resolve(process.cwd(), file);
         const content = fs.readFileSync(filePath, 'utf8');
@@ -2176,5 +2181,103 @@ describe('Nav touch targets (680px and up)', () => {
 
   test('Academic Mode nav links are at least 44px from 680px up', () => {
     assert.match(academic, /@media\s*\(min-width:\s*680px\)\s*\{\s*html\.academic-mode\s+\.chassis-nav\s+\.nav-link\s*\{[^}]*display:\s*inline-flex\s*!important;[^}]*min-height:\s*44px\s*!important;/);
+  });
+});
+
+describe('MD-05 Consultancy (Token Effort Ltd) regressions', () => {
+  test('consultancy.html exists with deadpan Token Effort copy, click-to-play facade, and zero initial iframes', () => {
+    const html = fs.readFileSync(path.resolve(process.cwd(), 'consultancy.html'), 'utf8');
+    assert.match(html, /PAGE 05\/06 \/\/ CONSULTANCY/);
+    assert.match(html, /data-cat="MJD-005"/);
+    assert.match(html, /05 \/\/ CONSULTANCY/);
+    assert.match(html, /Token Effort Ltd/);
+    assert.match(html, /Alistair Johnston/);
+    assert.match(html, /data-video-id="Nizwz-Uv8tI"/);
+    assert.doesNotMatch(html, /<iframe/i);
+    assert.doesNotMatch(html, /\u2014/);
+    assert.doesNotMatch(html, /\bspoof\b|\bparody consultancy\b|\bfake consultancy\b|\bjoke firm\b/i);
+  });
+
+  test('contact.html is renumbered to MD-06 and index.html directory points to MD-05 Consultancy and MD-06 Contact', () => {
+    const contactHtml = fs.readFileSync(path.resolve(process.cwd(), 'contact.html'), 'utf8');
+    assert.match(contactHtml, /PAGE 06\/06 \/\/ CONTACT/);
+    assert.match(contactHtml, /data-cat="MJD-006"/);
+    assert.match(contactHtml, /06 \/\/ CONTACT &amp; DISPATCH/);
+
+    const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+    assert.match(indexHtml, /PAGE 01\/06 \/\/ ABOUT/);
+    assert.match(indexHtml, /FIVE OTHER SECTIONS TO EXPLORE/);
+    assert.match(indexHtml, /INDEX MD-02 &rarr; MD-06/);
+    assert.match(indexHtml, /href="\.\/consultancy" class="dir-card-link"[\s\S]*MD-05/);
+    assert.match(indexHtml, /href="\.\/contact" class="dir-card-link"[\s\S]*MD-06/);
+  });
+
+  test('sitemap.xml includes consultancy and local academic thumbnail asset exists', () => {
+    const sitemap = fs.readFileSync(path.resolve(process.cwd(), 'sitemap.xml'), 'utf8');
+    assert.match(sitemap, /https:\/\/martindavi\.es\/consultancy/);
+    assert.ok(fs.existsSync(path.resolve(process.cwd(), 'assets/consultancy-academic/Nizwz-Uv8tI.jpg')));
+  });
+
+  test('initConsultancyVideo binds idempotently and swaps facade to YouTube iframe on click', async () => {
+    const doc = createMockDocument();
+    const stage = doc.getElementById('consultancy-video-stage');
+    const facade = doc.getElementById('consultancy-video-facade');
+    let replacedWith = null;
+    stage.replaceChildren = (child) => { replacedWith = child; };
+    facade.setAttribute('data-video-id', 'Nizwz-Uv8tI');
+    facade.setAttribute('data-title', 'Token Effort Enterprise Pitch Deck');
+    facade.closest = (sel) => sel === '.stage-wrapper' ? stage : null;
+
+    app.initConsultancyVideo(doc);
+    app.initConsultancyVideo(doc);
+    assert.equal(facade.listeners.click.length, 1);
+
+    await facade.dispatch('click');
+    assert.ok(replacedWith);
+    assert.equal(replacedWith.tagName, 'IFRAME');
+    assert.equal(replacedWith.src, 'https://www.youtube.com/embed/Nizwz-Uv8tI?autoplay=1&rel=0&modestbranding=1');
+
+    assert.doesNotThrow(() => app.initConsultancyVideo(null));
+    assert.doesNotThrow(() => app.initConsultancyVideo({ getElementById: () => null }));
+  });
+
+  test('initAcademicMode toggles consultancy video thumbnail between local compressed and YouTube HD variants', () => {
+    const doc = createMockDocument();
+    const thumb = doc.getElementById('consultancy-video-thumb');
+    const values = { mjd_academic_mode: 'false' };
+    const storage = { getItem: k => values[k] || null, setItem: (k, v) => { values[k] = v; } };
+
+    app.initAcademicMode(doc, storage);
+    assert.equal(thumb.src, 'https://i.ytimg.com/vi/Nizwz-Uv8tI/maxresdefault.jpg');
+    assert.equal(thumb.width, 1280);
+    assert.equal(thumb.height, 720);
+
+    doc.getElementById('academic-toggle').listeners.click[0]({});
+    assert.equal(thumb.src, './assets/consultancy-academic/Nizwz-Uv8tI.jpg');
+    assert.equal(thumb.width, 480);
+    assert.equal(thumb.height, 270);
+  });
+
+  test('initContactForm pre-fills subject from ?subject= query parameter without overwriting existing input', () => {
+    const doc = createMockDocument();
+    const subjectInput = doc.getElementById('form-subject');
+    subjectInput.value = '';
+    const mockWin = { location: { search: '?subject=Token%20Effort%20Advisory%20Enquiry' } };
+    app.initContactForm(doc, async () => new Response('{}'), mockWin);
+    assert.equal(subjectInput.value, 'Token Effort Advisory Enquiry');
+
+    const docPreset = createMockDocument();
+    const presetSubject = docPreset.getElementById('form-subject');
+    presetSubject.value = 'Existing Subject';
+    app.initContactForm(docPreset, async () => new Response('{}'), mockWin);
+    assert.equal(presetSubject.value, 'Existing Subject');
+  });
+
+  test('CSS styles widescreen video facade, tier cards, and 6-link tablet nav rules cleanly', () => {
+    const styles = fs.readFileSync(path.resolve(process.cwd(), 'css/styles.css'), 'utf8');
+    assert.match(styles, /\.stage-wrapper\.stage-widescreen\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*9;/);
+    assert.match(styles, /\.tier-card\s*\{[^}]*outline-offset:\s*-2px;/);
+    assert.match(styles, /@media\s*\(min-width:\s*580px\)\s+and\s+\(max-width:\s*899px\)\s*\{[\s\S]*\.chassis-nav\s+\.nav-link\s*\{[^}]*flex:\s*1\s+1\s+30%;/);
+    assert.match(styles, /@media\s*\(min-width:\s*481px\)\s+and\s+\(max-width:\s*579px\)\s*\{[\s\S]*\.chassis-nav\s+\.nav-link\s*\{[^}]*flex:\s*1\s+1\s+45%;/);
   });
 });

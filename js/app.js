@@ -937,6 +937,14 @@ function initAcademicMode(doc = (typeof document !== 'undefined' ? document : nu
     if (doc.getElementById('playlists-grid') && playlistsData && playlistsData.length > 0) {
       renderPlaylists(doc);
     }
+    const consultancyThumb = typeof doc.getElementById === 'function' ? doc.getElementById('consultancy-video-thumb') : null;
+    if (consultancyThumb) {
+      consultancyThumb.src = enabled
+        ? './assets/consultancy-academic/Nizwz-Uv8tI.jpg'
+        : 'https://i.ytimg.com/vi/Nizwz-Uv8tI/maxresdefault.jpg';
+      consultancyThumb.width = enabled ? 480 : 1280;
+      consultancyThumb.height = enabled ? 270 : 720;
+    }
   }
 }
 
@@ -1143,11 +1151,34 @@ function renderPlaylists(doc = (typeof document !== 'undefined' ? document : nul
 }
 
 /**
+ * Initialises the click-to-play YouTube facade on the Consultancy page idempotently.
+ * @param {Document | null} [doc=(typeof document !== 'undefined' ? document : null)]
+ */
+function initConsultancyVideo(doc = (typeof document !== 'undefined' ? document : null)) {
+  if (!doc || typeof doc.getElementById !== 'function') return;
+  const facadeBtn = doc.getElementById('consultancy-video-facade');
+  if (!facadeBtn || !facadeBtn.dataset || facadeBtn.dataset.listenerBound) return;
+  if (typeof facadeBtn.addEventListener !== 'function') return;
+
+  facadeBtn.dataset.listenerBound = 'true';
+  facadeBtn.addEventListener('click', () => {
+    const videoId = facadeBtn.getAttribute('data-video-id') || '';
+    const title = facadeBtn.getAttribute('data-title') || 'Token Effort Enterprise Pitch Deck';
+    const stageWrapper = typeof facadeBtn.closest === 'function'
+      ? /** @type {HTMLElement | null} */ (facadeBtn.closest('.stage-wrapper'))
+      : doc.getElementById('consultancy-video-stage');
+
+    swapYoutubeFacade(stageWrapper, videoId, title, doc);
+  });
+}
+
+/**
  * Initialises contact form submission handler with concurrency lock and input validation.
  * @param {Document | null} [doc=(typeof document !== 'undefined' ? document : null)]
  * @param {typeof fetch | null} [customFetch=(typeof fetch !== 'undefined' ? fetch : null)]
+ * @param {Window | null} [win=(typeof window !== 'undefined' ? window : null)]
  */
-function initContactForm(doc = (typeof document !== 'undefined' ? document : null), customFetch = (typeof fetch !== 'undefined' ? fetch : null)) {
+function initContactForm(doc = (typeof document !== 'undefined' ? document : null), customFetch = (typeof fetch !== 'undefined' ? fetch : null), win = (typeof window !== 'undefined' ? window : null)) {
   if (!doc || !customFetch) return;
   const form = /** @type {HTMLFormElement | null} */ (doc.getElementById('contact-form'));
   const statusEl = doc.getElementById('form-status');
@@ -1156,6 +1187,21 @@ function initContactForm(doc = (typeof document !== 'undefined' ? document : nul
   if (!form || !statusEl || !submitBtn) return;
   if (form.dataset.listenerBound) return;
   form.dataset.listenerBound = 'true';
+
+  if (win && win.location && typeof win.location.search === 'string' && win.location.search) {
+    try {
+      const prefilledSubject = new URLSearchParams(win.location.search).get('subject');
+      const subjectField = /** @type {HTMLInputElement | null} */ (
+        form.querySelector('input[name="subject"]') ||
+        (typeof doc.getElementById === 'function' ? doc.getElementById('form-subject') : null)
+      );
+      if (prefilledSubject && subjectField && !subjectField.value) {
+        subjectField.value = prefilledSubject.trim().slice(0, 200);
+      }
+    } catch {
+      // Ignore malformed query strings
+    }
+  }
 
   let isSubmitting = false;
 
@@ -1373,7 +1419,7 @@ function initCopyHandle(doc = (typeof document !== 'undefined' ? document : null
 }
 
 /**
- * Initialises tactile keyboard shortcuts (1-5 for navigation, T for theme toggle) with persisted preference.
+ * Initialises tactile keyboard shortcuts (1-6 for navigation, T for theme toggle) with persisted preference.
  * @param {Window | null} [win=(typeof window !== 'undefined' ? window : null)]
  * @param {Document | null} [doc=(typeof document !== 'undefined' ? document : null)]
  * @param {Storage | null} [storage=(typeof localStorage !== 'undefined' ? localStorage : null)]
@@ -1390,13 +1436,13 @@ function initKeyboardNavigation(win = (typeof window !== 'undefined' ? window : 
   function updateToggleUI() {
     if (!toggleBtn) return;
     if (hotkeysEnabled) {
-      toggleBtn.textContent = '[HOTKEYS: 1-5 NAV // T THEME (ON)]';
+      toggleBtn.textContent = '[HOTKEYS: 1-6 NAV // T THEME (ON)]';
       if (typeof toggleBtn.setAttribute === 'function') {
         toggleBtn.setAttribute('aria-checked', 'true');
-        toggleBtn.setAttribute('aria-label', 'Keyboard shortcuts: Press 1-5 for navigation, T for theme toggle. Currently active. Click to disable.');
+        toggleBtn.setAttribute('aria-label', 'Keyboard shortcuts: Press 1-6 for navigation, T for theme toggle. Currently active. Click to disable.');
       }
     } else {
-      toggleBtn.textContent = '[HOTKEYS: 1-5 NAV // T THEME (OFF)]';
+      toggleBtn.textContent = '[HOTKEYS: 1-6 NAV // T THEME (OFF)]';
       if (typeof toggleBtn.setAttribute === 'function') {
         toggleBtn.setAttribute('aria-checked', 'false');
         toggleBtn.setAttribute('aria-label', 'Keyboard shortcuts disabled. Click to enable.');
@@ -1432,6 +1478,8 @@ function initKeyboardNavigation(win = (typeof window !== 'undefined' ? window : 
     } else if (key === '4') {
       win.location.href = './playlists';
     } else if (key === '5') {
+      win.location.href = './consultancy';
+    } else if (key === '6') {
       win.location.href = './contact';
     } else if (key === 't' || key === 'T') {
       const themeBtn = doc.getElementById('theme-toggle');
@@ -1540,9 +1588,10 @@ async function bootApp(doc = (typeof document !== 'undefined' ? document : null)
   initAcademicMode(doc, storage);
   initTheme(doc, storage);
   initKeyboardNavigation(win, doc, storage);
+  initConsultancyVideo(doc);
   initCopyHandle(doc, nav);
   initBackToTop(doc, win);
-  initContactForm(doc, customFetch);
+  initContactForm(doc, customFetch, win);
 
   await Promise.allSettled([
     loadProjects(doc, customFetch),
@@ -1603,6 +1652,7 @@ if (typeof module !== 'undefined' && module.exports) {
     renderWrongMartin,
     loadPlaylists,
     renderPlaylists,
+    initConsultancyVideo,
     initContactForm,
     bootApp,
     FALLBACK_PROJECTS,
