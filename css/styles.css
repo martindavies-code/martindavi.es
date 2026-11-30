@@ -1642,477 +1642,7 @@ main {
   color: var(--accent-text);
 }
 
-/* Metrics Grid (TE-01) */
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background-color: var(--bg-primary);
-}
-
-.metric-card {
-  padding: var(--space-md);
-  background-color: var(--bg-card);
-  border-right: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.metric-card:last-child {
-  border-right: none;
-}
-
-.metric-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-xs);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-.metric-code {
-  font-weight: 700;
-  color: var(--accent-text);
-}
-
-.metric-label {
-  color: var(--ink-secondary);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.metric-value {
-  font-family: var(--font-sans);
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: var(--accent-text);
-}
-
-.metric-desc {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--ink-primary);
-  flex: 1;
-}
-
-.metric-source {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--ink-secondary);
-  padding-top: var(--space-xs);
-  border-top: 1px solid var(--border-color);
-}
-
-/* 90-Day Roadmap Grid (TE-02) */
-.roadmap-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.roadmap-card {
-  background-color: var(--bg-card);
-  border-right: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-}
-
-.roadmap-card:last-child {
-  border-right: none;
-}
-
-.roadmap-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-xs) var(--space-sm);
-  background-color: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-color);
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-}
-
-.roadmap-phase {
-  font-weight: 700;
-  color: var(--accent-text);
-}
-
-.roadmap-weeks {
-  color: var(--ink-secondary);
-  font-weight: 600;
-}
-
-.roadmap-body {
-  padding: var(--space-sm);
-  flex: 1;
-}
-
-.roadmap-title {
-  font-size: var(--text-header);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-xs);
-  color: var(--ink-primary);
-}
-
-.roadmap-body p {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--ink-primary);
-}
-
-.roadmap-output {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-xs) var(--space-sm);
-  border-top: 1px solid var(--border-color);
-  background-color: var(--bg-primary);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-}
-
-.output-label {
-  color: var(--ink-secondary);
-  font-weight: 600;
-}
-
-.output-val {
-  color: var(--ink-primary);
-  font-weight: 700;
-}
-
-/* Assets + Trajectory Split */
-.methodology-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  background-color: var(--bg-primary);
-}
-
-.assets-panel {
-  border-right: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-}
-
-.assets-list {
-  flex: 1;
-}
-
-.asset-row {
-  padding: var(--space-sm) var(--space-md);
-  border-bottom: 1px solid var(--border-color);
-  background-color: var(--bg-card);
-}
-
-.asset-code {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent-text);
-  letter-spacing: 0.05em;
-  margin-bottom: 2px;
-}
-
-.asset-title {
-  font-size: var(--text-header);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
-  color: var(--ink-primary);
-}
-
-.asset-row p {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-
-.workforce-facts-strip {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background-color: var(--bg-secondary);
-}
-
-.wf-fact {
-  padding: var(--space-sm) var(--space-md);
-  border-right: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.wf-fact:last-child {
-  border-right: none;
-}
-
-.wf-num {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--accent-text);
-}
-
-.wf-text {
-  font-size: var(--text-caption);
-  line-height: 1.45;
-  color: var(--ink-primary);
-}
-
-.trajectory-panel {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-card);
-}
-
-.trajectory-body {
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  flex: 1;
-}
-
-.trajectory-chart-figure {
-  margin: 0;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-primary);
-  padding: var(--space-xs);
-}
-
-.trajectory-chart-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.chart-legend-headcount { fill: var(--ink-primary); }
-.chart-legend-positivity { fill: var(--accent); }
-.chart-legend-text {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  fill: var(--ink-secondary);
-}
-.chart-grid-line {
-  stroke: var(--border-color);
-  stroke-width: 1;
-  stroke-dasharray: 2 3;
-}
-.chart-axis-base {
-  stroke: var(--ink-primary);
-  stroke-width: 1.5;
-}
-.chart-axis-text {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  fill: var(--ink-secondary);
-}
-.chart-window-fill {
-  fill: var(--accent);
-  fill-opacity: 0.12;
-}
-.chart-window-edge {
-  stroke: var(--accent);
-  stroke-width: 1;
-  stroke-dasharray: 4 3;
-}
-.chart-window-label {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  fill: var(--accent-text);
-  letter-spacing: 0.04em;
-}
-.chart-line-headcount {
-  stroke: var(--ink-primary);
-  stroke-width: 2.5;
-}
-.chart-line-positivity {
-  stroke: var(--accent);
-  stroke-width: 2.5;
-}
-.chart-line-dashed {
-  stroke-dasharray: 6 4;
-}
-.chart-dot-headcount {
-  fill: var(--ink-primary);
-}
-.chart-dot-positivity {
-  fill: var(--accent);
-}
-.chart-dot-modelled {
-  fill: var(--bg-primary);
-  stroke: var(--accent);
-  stroke-width: 2;
-}
-.chart-val-headcount {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  fill: var(--ink-primary);
-}
-.chart-val-positivity {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  fill: var(--accent-text);
-}
-.chart-x-main {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  fill: var(--ink-primary);
-}
-.chart-x-sub {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  fill: var(--ink-secondary);
-}
-
-.trajectory-table-wrap {
-  overflow-x: auto;
-}
-
-.trajectory-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  border: 1px solid var(--border-color);
-}
-
-.trajectory-table th,
-.trajectory-table td {
-  padding: 8px 10px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
-  border-right: 1px solid var(--border-color);
-}
-
-.trajectory-table th:last-child,
-.trajectory-table td:last-child {
-  border-right: none;
-}
-
-.trajectory-table tr:last-child td {
-  border-bottom: none;
-}
-
-.trajectory-table thead th {
-  background-color: var(--bg-secondary);
-  color: var(--ink-secondary);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.trajectory-row-highlight td {
-  background-color: var(--bg-secondary);
-  font-weight: 700;
-}
-
-.window-chip {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 5px;
-  background-color: var(--accent);
-  color: var(--accent-contrast);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  vertical-align: middle;
-}
-
-.trajectory-footnote {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: var(--ink-secondary);
-}
-
-/* Competitive Differentiation (TE-03) */
-.comparison-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.comparison-col {
-  background-color: var(--bg-card);
-}
-
-.comparison-legacy {
-  border-right: 1px solid var(--border-color);
-}
-
-.comparison-token {
-  border-top: 3px solid var(--accent);
-}
-
-.comparison-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-xs) var(--space-md);
-  border-bottom: 1px solid var(--border-color);
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  font-weight: 700;
-}
-
-.comparison-legacy .comparison-header {
-  background-color: var(--bg-secondary);
-  color: var(--ink-secondary);
-}
-
-.comparison-token .comparison-header {
-  background-color: var(--ink-primary);
-  color: var(--bg-primary);
-}
-
-.comparison-token .comparison-header .badge {
-  color: var(--accent);
-}
-
-.comparison-list {
-  list-style: none;
-}
-
-.comparison-list li {
-  padding: var(--space-sm) var(--space-md);
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.comparison-list li:last-child {
-  border-bottom: none;
-}
-
-.comp-key {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--ink-secondary);
-}
-
-.comparison-token .comp-key {
-  color: var(--accent-text);
-}
-
-.comp-desc {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--ink-primary);
-}
-
-/* Commercial Tiers (TE-04) */
+/* Commercial Tiers (TE-01) */
 .tiers-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2243,7 +1773,7 @@ main {
   color: var(--ink-secondary);
 }
 
-/* Partners & Mandate Dispatch (TE-05) */
+/* Partners & Mandate Dispatch (TE-02) */
 .partners-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -2900,13 +2430,11 @@ main {
     grid-template-columns: 1fr;
   }
   .consultancy-hero-grid,
-  .methodology-split,
   .tiers-grid,
   .partners-layout {
     grid-template-columns: 1fr;
   }
   .consultancy-brief-col,
-  .assets-panel,
   .partners-grid {
     border-right: none;
     border-bottom: 1px solid var(--border-color);
@@ -2914,20 +2442,6 @@ main {
   .consultancy-brief-col,
   .consultancy-media-col {
     padding: var(--space-md);
-  }
-  .metrics-grid,
-  .roadmap-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .metric-card:nth-child(2),
-  .roadmap-card:nth-child(2) {
-    border-right: none;
-  }
-  .metric-card:nth-child(1),
-  .metric-card:nth-child(2),
-  .roadmap-card:nth-child(1),
-  .roadmap-card:nth-child(2) {
-    border-bottom: 1px solid var(--border-color);
   }
   .tier-card {
     border-right: none;
@@ -3052,35 +2566,22 @@ main {
   .split-grid > .grid-column:last-child,
   .consultancy-brief-col,
   .consultancy-media-col,
-  .metric-card,
   .tier-body,
   .partner-body,
-  .mandate-body,
-  .trajectory-body {
+  .mandate-body {
     padding: var(--space-sm);
   }
   .consultancy-telemetry-strip,
-  .metrics-grid,
-  .roadmap-grid,
-  .comparison-grid,
-  .partners-grid,
-  .workforce-facts-strip {
+  .partners-grid {
     grid-template-columns: 1fr;
   }
   .consultancy-telemetry-strip .telemetry-cell,
-  .metric-card,
-  .roadmap-card,
-  .comparison-legacy,
-  .partner-card,
-  .wf-fact {
+  .partner-card {
     border-right: none;
     border-bottom: 1px solid var(--border-color);
   }
   .consultancy-telemetry-strip .telemetry-cell:last-child,
-  .metric-card:last-child,
-  .roadmap-card:last-child,
-  .partner-card:last-child,
-  .wf-fact:last-child {
+  .partner-card:last-child {
     border-bottom: none;
   }
   .card-content {

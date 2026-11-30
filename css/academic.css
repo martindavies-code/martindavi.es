@@ -1020,12 +1020,6 @@ html.academic-mode .consultancy-hero-grid,
 html.academic-mode .consultancy-brief-col,
 html.academic-mode .consultancy-media-col,
 html.academic-mode .consultancy-band,
-html.academic-mode .metrics-grid,
-html.academic-mode .roadmap-grid,
-html.academic-mode .methodology-split,
-html.academic-mode .assets-panel,
-html.academic-mode .workforce-facts-strip,
-html.academic-mode .comparison-grid,
 html.academic-mode .tiers-grid,
 html.academic-mode .partners-layout,
 html.academic-mode .partners-grid {
@@ -1038,10 +1032,6 @@ html.academic-mode .partners-grid {
 
 html.academic-mode .consultancy-kicker-row,
 html.academic-mode .consultancy-media-footer,
-html.academic-mode .metric-top,
-html.academic-mode .roadmap-top,
-html.academic-mode .roadmap-output,
-html.academic-mode .comparison-header,
 html.academic-mode .tier-top,
 html.academic-mode .partner-top {
   display: block !important;
@@ -1058,12 +1048,6 @@ html.academic-mode .consultancy-lead {
   font-weight: bold !important;
 }
 
-html.academic-mode .metric-card,
-html.academic-mode .roadmap-card,
-html.academic-mode .asset-row,
-html.academic-mode .wf-fact,
-html.academic-mode .trajectory-panel,
-html.academic-mode .comparison-col,
 html.academic-mode .tier-card,
 html.academic-mode .partner-card {
   display: block !important;
@@ -1073,7 +1057,6 @@ html.academic-mode .partner-card {
   margin-bottom: 14px !important;
 }
 
-html.academic-mode .metric-value,
 html.academic-mode .price-gbp,
 html.academic-mode .mandate-title {
   color: #000000 !important;
@@ -1106,49 +1089,6 @@ html.academic-mode .stage-wrapper.stage-widescreen iframe {
   aspect-ratio: 16 / 9 !important;
   width: 100% !important;
   height: auto !important;
-}
-
-html.academic-mode .trajectory-chart-figure {
-  border: 1px solid #888888 !important;
-  background: #FFFFFF !important;
-  padding: 8px !important;
-}
-
-html.academic-mode .chart-legend-positivity,
-html.academic-mode .chart-dot-positivity,
-html.academic-mode .chart-val-positivity,
-html.academic-mode .chart-window-label {
-  fill: #555555 !important;
-}
-
-html.academic-mode .chart-line-positivity,
-html.academic-mode .chart-dot-modelled,
-html.academic-mode .chart-window-edge {
-  stroke: #555555 !important;
-}
-
-html.academic-mode .chart-window-fill {
-  fill: #000000 !important;
-  fill-opacity: 0.06 !important;
-}
-
-html.academic-mode .trajectory-table {
-  border-collapse: collapse !important;
-  border: 1px solid #888888 !important;
-}
-
-html.academic-mode .trajectory-table th,
-html.academic-mode .trajectory-table td {
-  border: 1px solid #888888 !important;
-  background: #FFFFFF !important;
-  color: #000000 !important;
-  padding: 6px !important;
-}
-
-html.academic-mode .window-chip {
-  background: #FFFF99 !important;
-  color: #000000 !important;
-  border: 1px solid #888888 !important;
 }
 
 html.academic-mode .tiers-footnote {
