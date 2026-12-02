@@ -20,8 +20,8 @@ const FALLBACK_PROJECTS = [
     "title": "Live Sports Dashboards",
     "category": "Frontend & Live Data",
     "status": "Active",
-    "summary": "Zero-dependency static data dashboards hosted on GitHub Pages, delivering sub-second live visual telemetry for NFL scores and field positions, NBA shot charts, and cycling competitions.",
-    "details": "Engineered with vanilla ES6 and CSS Grid without framework overhead. Showcases three live deployments: the NFL Live tactical radar and win probability engine, the NBA Live court shot chart and Scorigami tracker, and the Tour de France Points Classification radar. Audited with custom contrast and responsive geometry rules before deployment.",
+    "summary": "Static dashboards with no dependencies, hosted on GitHub Pages, that update live in under a second: NFL scores and field positions, NBA shot charts and cycling races.",
+    "details": "Written in plain ES6 and CSS Grid, with no framework. There are three live versions: NFL Live, a tactical radar with a win-probability engine; NBA Live, a court shot chart with a Scorigami tracker; and a Tour de France points-classification radar. Each was checked against custom contrast and responsive-layout rules before launch.",
     "tech": ["HTML5", "CSS Grid", "Vanilla JS", "GitHub Pages", "Live Telemetry"],
     "links": {
       "nfl_live": "https://martindavies-code.github.io/nfl-live-dashboard/",
@@ -39,7 +39,7 @@ const FALLBACK_PROJECTS = [
     "category": "Empirical Data & Modelling",
     "status": "Active",
     "summary": "Statistical studies that separate the quality of a decision from how well it was carried out, across the NFL, UFC and all four tiers of English football.",
-    "details": "Fourth Down Lab, inspired by Eyeshield 21, grades 1,718 NFL fourth-down decisions against win-probability models built in Python (nfl4th, nflfastR and XGBoost). A second study checks 31,881 UFC rounds for how often judges disagree and where their scoring looks odd. The Championship Formula covers 180 league tables from English Tiers 1 to 4, 1981 to 2026 (91,270 matches, 238,714 goals), with interactive charts of title races and survival lines, checked scorer records and a sortable archive. One toggle switches between official and on-pitch points; another switches the reading mode, Normal Person / Statistics Sicko.",
+    "details": "Fourth Down Lab, inspired by Eyeshield 21, grades 1,718 NFL fourth-down decisions against win-probability models built in Python (nfl4th, nflfastR and XGBoost). A second study checks 31,881 UFC rounds for how often judges disagree and where their scoring looks odd. The Championship Formula covers 180 league tables from English tiers one to four, 1981 to 2026 (91,270 matches, 238,714 goals), with interactive charts of title races and survival lines, checked scorer records and a sortable archive. One toggle switches between official and on-pitch points; another changes the reading mode between Normal Person and Statistics Sicko.",
     "tech": ["Python", "XGBoost", "TypeScript", "React", "Statistical Modelling"],
     "links": {
       "fourthdown_live": "https://martindavies-code.github.io/fourth-down-lab/",
@@ -56,8 +56,8 @@ const FALLBACK_PROJECTS = [
     "title": "RhythmQuest",
     "category": "Neurodiverse-Friendly Web App",
     "status": "Live",
-    "summary": "A local-first, sensory-accessible daily habit and action tracker designed for neurodiverse minds, combining a single-task focus view with optional low-pressure game elements.",
-    "details": "Built with React 19, TypeScript, and offline-first Service Worker caching with zero cloud tracking. Features an on-device step helper, deadline-based focus timer with session recovery, streak shields, four three-stage illustrated companions, nine interface languages, and customisable reading comfort controls including Lexend typography.",
+    "summary": "A daily habit and task tracker for neurodiverse minds, built to work offline and to go easy on the senses, with a single-task focus view and optional low-pressure game elements.",
+    "details": "Built with React 19 and TypeScript, with Service Worker caching so that it works offline, and no cloud tracking. It has a step helper that runs on the device, a focus timer tied to a deadline that recovers interrupted sessions, streak shields, four illustrated companions that each grow through three stages, nine interface languages and adjustable reading settings, including the Lexend typeface.",
     "tech": ["React 19", "TypeScript", "Local-First PWA", "Accessibility", "Vite"],
     "links": {
       "live": "https://martindavies-code.github.io/neuro-action-tracker/",
@@ -71,7 +71,7 @@ const FALLBACK_PROJECTS = [
     "category": "Browser Game",
     "status": "Live",
     "summary": "A 3D Pong roguelike in which you play John Birt, the BBC's Director-General in 1997, and beat the cast of the Perfect Day charity video one rally at a time. Licence fee in place of lives.",
-    "details": "Made to feel like room ten on the C64, only better. Each opponent is a performer from the song, the least known first, working up to Elton John, David Bowie and, last of all, Lou Reed. Matches use tennis scoring, called aloud by a robot that knows what love-all means. A well-timed click on contact adds power to your return, and three in a row sets you on fire. Between matches you buy upgrades, some of which survive defeat and some of which do not. The music is generated as you play: spatial and bleepy, in time with the ball. It runs in the browser with a mouse or a touchscreen, and with a Bluetooth controller if you have one. No install, no server, and no licence fee is collected.",
+    "details": "Made to feel like room ten on the C64, only better. Each opponent is a performer from the song, the least known first, working up to Elton John, David Bowie and, last of all, Lou Reed. Matches use tennis scoring, called aloud by a robot that knows what love-all means. A well-timed click on contact adds power to your return, and three in a row sets you on fire. Between matches you buy upgrades, some of which survive defeat and some of which do not. The music is generated as you play: spatial and bleepy, in time with the ball. It runs in the browser with a mouse or a touchscreen, and with a Bluetooth controller if you have one. No install, no server and no licence fee collected.",
     "tech": ["Vanilla JS", "Canvas", "Web Audio", "Roguelike", "GitHub Pages"],
     "links": {
       "live": "https://martindavies-code.github.io/perfect-day-pong/",
@@ -88,7 +88,7 @@ const FALLBACK_WRONG_MARTIN = [
     "recipient": "Tony Tooley",
     "genre": "Green-Side Diss Track",
     "featured": true,
-    "blurb": "Invited to sign up for summer indoor bowls friendly matches. Replied with 'Watch the wood hit the jack' -- you're going down, Tooley.",
+    "blurb": "Invited to sign up for friendly summer indoor-bowls matches. Replied with 'Watch the wood hit the jack': you're going down, Tooley.",
     "url": "https://youtube.com/shorts/IX8mW3_-ODQ"
   },
   {
@@ -97,7 +97,7 @@ const FALLBACK_WRONG_MARTIN = [
     "title": "Fender Precision Bass Scratch Plate (Quotation q1110299)",
     "recipient": "Robin Whitnell, Absolute Music",
     "genre": "Slap-Bass Funk",
-    "blurb": "Billed 32 quid to swap a white Fender Precision Bass scratch plate for three-ply black in Bournemouth. Despite being born in Poole Hospital, I denied all knowledge and dropped a slap-bass funk track instead.",
+    "blurb": "Billed £32 to swap a white Fender Precision Bass scratch plate for a three-ply black one in Bournemouth. Though I was born in Poole Hospital, I denied all knowledge and sent a slap-bass funk track instead.",
     "url": "https://youtube.com/shorts/-o73jwe1zOU"
   },
   {
@@ -106,7 +106,7 @@ const FALLBACK_WRONG_MARTIN = [
     "title": "98 Park Road Blackpool (Access Code)",
     "recipient": "Orbis Protect & RAM RE Property Advisors",
     "genre": "Blackpool Grime",
-    "blurb": "Sent a daily security access code for a property in Blackpool. Replied with a grime track inspired by Blackpool's finest and mid-90s rides on the Big One.",
+    "blurb": "Sent a daily security access code for a property in Blackpool. Replied with a grime track inspired by Blackpool's finest and mid-1990s rides on the Big One.",
     "url": "https://youtube.com/shorts/OIk50i5G6s0"
   },
   {
@@ -114,8 +114,8 @@ const FALLBACK_WRONG_MARTIN = [
     "date": "3 July 2026",
     "title": "Corporate Debt Invoice #31053436",
     "recipient": "Blackpool Council Corporate Debt Team",
-    "genre": "90s Eurotechno",
-    "blurb": "Chased for a housing services invoice at 89 Park Road, Blackpool. Sent a 90s Eurotechno banger to cheer up the debt team after they apologised.",
+    "genre": "1990s Eurotechno",
+    "blurb": "Chased for a housing services invoice at 89 Park Road, Blackpool. Sent a 1990s Eurotechno banger to cheer up the debt team after they apologised.",
     "url": "https://youtube.com/shorts/Z-TMFaZ3zMA"
   },
   {
@@ -178,7 +178,7 @@ const FALLBACK_WRONG_MARTIN = [
     "title": "Jaguar Land Rover Air Vents Proof",
     "recipient": "Stratstone Milton Keynes JLR",
     "genre": "Showroom Dub",
-    "blurb": "Sent photographic and video evidence that a vehicle's air vents were functioning as intended.",
+    "blurb": "Sent photographic and video evidence that a vehicle's air vents were working as intended.",
     "url": "https://youtube.com/shorts/Gnq8ufUQGcg"
   },
   {
@@ -187,7 +187,7 @@ const FALLBACK_WRONG_MARTIN = [
     "title": "Devizes to Westminster Canoe Sponsorship",
     "recipient": "ThruDark Marketing & Finance",
     "genre": "Endurance Beats",
-    "blurb": "Looped into a sponsorship thread meant for canoeist Martin Deaves. Connected them with the right Martin first, then dropped the track.",
+    "blurb": "Looped into a sponsorship thread meant for canoeist Martin Deaves. Put them in touch with the right Martin first, then sent the track.",
     "url": "https://youtube.com/shorts/CpVKoZjK6rA"
   }
 ];
@@ -197,7 +197,7 @@ const FALLBACK_PLAYLISTS = [
     "id": "MJD-PL-01",
     "title": "I think I am better at music than Paul McCartney",
     "genre": "Beatles Competitor Complex",
-    "summary": "Arrogant artists who thought they could top the actual Beatles but nevertheless didn't disgrace themselves.",
+    "summary": "Arrogant artists who thought they could top the actual Beatles and still did not disgrace themselves.",
     "url": "https://open.spotify.com/playlist/4hnCZBij1qGdPZRAiE71T0?si=bbcabaaf94d8430f",
     "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84b2d6d1d19aaf56a5c22443c5"
   },
@@ -205,7 +205,7 @@ const FALLBACK_PLAYLISTS = [
     "id": "MJD-PL-02",
     "title": "Shh! Library music that goes off",
     "genre": "Vintage Production & Funk",
-    "summary": "Obscure archive cues, driving library rhythms, and heavy analogue breaks that have no business hitting this hard.",
+    "summary": "Obscure archive cues, driving library rhythms and heavy analogue breaks that have no business hitting this hard.",
     "url": "https://open.spotify.com/playlist/4csU0MIgjxpyqKM7Px644N?si=d5c9ff2ba955438e",
     "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84c5a4f4f9a815020bc6bd10f5"
   },
@@ -213,7 +213,7 @@ const FALLBACK_PLAYLISTS = [
     "id": "MJD-PL-03",
     "title": "Thomas the Skank Engine",
     "genre": "2-Tone & Third Wave Ska",
-    "summary": "Full-throttle skanking rhythms, brass stabs, and uptempo offbeats engineered for maximum velocity.",
+    "summary": "Full-throttle skanking rhythms, brass stabs and uptempo offbeats built for maximum velocity.",
     "url": "https://open.spotify.com/playlist/6mC7gndFXdtk3LJLbUDVgj?si=a791a47a7f1a4987",
     "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8419cd7276e06ba1bc8c390162"
   },
@@ -221,7 +221,7 @@ const FALLBACK_PLAYLISTS = [
     "id": "MJD-PL-04",
     "title": "Motherflipping House",
     "genre": "Classic & Acid House",
-    "summary": "A sprawling anthology of raw Chicago 808s, soaring piano riffs, and late-night warehouse euphoria.",
+    "summary": "A sprawling collection of raw Chicago 808s, soaring piano riffs and late-night warehouse euphoria.",
     "url": "https://open.spotify.com/playlist/2BwxWj5Fu2jEYrINWq5328?si=e49ef1dda702411e",
     "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84bfeff31b761f35a007a19b9a"
   },
@@ -229,7 +229,7 @@ const FALLBACK_PLAYLISTS = [
     "id": "MJD-PL-05",
     "title": "One note bangers",
     "genre": "Monotone Minimalism",
-    "summary": "Unapologetic masterclasses in hypnosis: tracks that lock into a single unrelenting pitch and ride it into orbit.",
+    "summary": "Hypnosis by repetition: tracks that lock on to a single pitch and ride it into orbit.",
     "url": "https://open.spotify.com/playlist/7qL4TX5jWjdoATM7w0r09A?si=c8491926a3c84303",
     "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843dd31a8ee47e06721412d08b"
   },
@@ -237,7 +237,7 @@ const FALLBACK_PLAYLISTS = [
     "id": "MJD-PL-06",
     "title": "These songs have the same name! And! Crucially! They are great!",
     "genre": "Homonymic Pop & Rock",
-    "summary": "Clusters of completely unrelated tracks that share the exact same title, with zero filler permitted.",
+    "summary": "Clusters of unrelated tracks that share a title, with no filler permitted.",
     "url": "https://open.spotify.com/playlist/3zmO1LfAtNKjO7XRbBPZjn?si=095998b5e9774b73",
     "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84126fd21a35ada78fae9727df"
   },
@@ -245,7 +245,7 @@ const FALLBACK_PLAYLISTS = [
     "id": "MJD-PL-07",
     "title": "Beats to get shit done to",
     "genre": "High-Focus Propulsive Beats",
-    "summary": "Driving electronic rhythms, sharp basslines, and zero-distraction momentum for long terminal sessions.",
+    "summary": "Driving electronic rhythms, sharp basslines and no distractions for long sessions at the terminal.",
     "url": "https://open.spotify.com/playlist/5BEXMpfmmhUrK6eDIAHkPl?si=f6ee7b698af14c72",
     "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8430794a4ef7fe5bf725ff2108"
   },
@@ -253,7 +253,7 @@ const FALLBACK_PLAYLISTS = [
     "id": "MJD-PL-08",
     "title": "The artist name is also in the song title!",
     "genre": "Self-Referential Anthems",
-    "summary": "The ultimate recursive meta-tracklist: Talk Talk by Talk Talk, Bad Company by Bad Company, and beyond.",
+    "summary": "A recursive tracklist: Talk Talk by Talk Talk, Bad Company by Bad Company and others.",
     "url": "https://open.spotify.com/playlist/5iGsDPKitxHPFh56PZC1Sv?si=ca128496fe874803",
     "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84805d4d1a45912bcbb28ab80c"
   }
@@ -1664,4 +1664,4 @@ if (typeof module !== 'undefined' && module.exports) {
     WEB3FORMS_ENDPOINT,
     WEB3FORMS_ACCESS_KEY
   };
-    }
+}

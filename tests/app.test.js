@@ -2151,11 +2151,11 @@ describe('Championship Formula copy & Tablet responsive layout regressions', () 
     assert.ok(sportsAnalysis, 'MJD-EXP-02 Sports Analysis entry must exist');
     assert.match(sportsAnalysis.summary, /all four tiers of English football/i);
     assert.match(sportsAnalysis.details, /180 league tables/);
-    assert.match(sportsAnalysis.details, /Tiers 1 to 4/);
+    assert.match(sportsAnalysis.details, /tiers one to four/);
     assert.match(sportsAnalysis.details, /1981 to 2026/);
     assert.match(sportsAnalysis.details, /91,270 matches/);
     assert.match(sportsAnalysis.details, /238,714 goals/);
-    assert.match(sportsAnalysis.details, /Normal Person \/ Statistics Sicko/);
+    assert.match(sportsAnalysis.details, /Normal Person and Statistics Sicko/);
     assert.doesNotMatch(sportsAnalysis.summary + sportsAnalysis.details, /\u2014/);
   });
 
