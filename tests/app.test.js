@@ -2191,13 +2191,21 @@ describe('MD-05 Consultancy (Token Effort) regressions', () => {
     assert.match(html, /data-cat="MJD-005"/);
     assert.match(html, /05 \/\/ CONSULTANCY/);
     assert.match(html, /Token Effort/);
-    assert.match(html, /Alistair Johnston/);
+    assert.doesNotMatch(html, /Alistair|Valencia/);
     assert.match(html, /data-video-id="Nizwz-Uv8tI"/);
     assert.doesNotMatch(html, /<iframe/i);
     assert.doesNotMatch(html, /\u2014/);
     assert.doesNotMatch(html, /Token Effort Ltd/);
     assert.doesNotMatch(html, /We advise FTSE 100|serving FTSE 100/i);
     assert.doesNotMatch(html, /\bspoof\b|\bparody consultancy\b|\bfake consultancy\b|\bjoke firm\b/i);
+  });
+
+  test('consultancy.html keeps only the Onwards enquiries box after the video: no pricing tiers or partner cards', () => {
+    const html = fs.readFileSync(path.resolve(process.cwd(), 'consultancy.html'), 'utf8');
+    assert.match(html, /ONWARDS\./);
+    assert.match(html, /href="\.\/contact\?subject=Token%20Effort%20Advisory%20Enquiry"/);
+    assert.doesNotMatch(html, /tier-card|tier-price|tiers-footnote|partner-card|procurement thresholds/);
+    assert.doesNotMatch(html, /&pound;|&euro;/);
   });
 
   test('contact.html is renumbered to MD-06 and index.html directory points to MD-05 Consultancy and MD-06 Contact', () => {

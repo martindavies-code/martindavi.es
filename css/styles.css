@@ -2793,3 +2793,7 @@ main {
   }
 }
 
+
+.consultancy-onwards {
+  grid-template-columns: 1fr;
+}
