@@ -5,9 +5,15 @@
     "title": "Live Sports Dashboards",
     "category": "Frontend & Live Data",
     "status": "Active",
-    "summary": "Static dashboards with no dependencies, hosted on GitHub Pages, that update live in under a second: NFL scores and field positions, NBA shot charts and cycling races.",
-    "details": "Written in plain ES6 and CSS Grid, with no framework. There are three live versions: NFL Live, a tactical radar with a win-probability engine; NBA Live, a court shot chart with a Scorigami tracker; and a Tour de France points-classification radar. Each was checked against custom contrast and responsive-layout rules before launch.",
-    "tech": ["HTML5", "CSS Grid", "Vanilla JS", "GitHub Pages", "Live Telemetry"],
+    "summary": "Three static dashboards, no frameworks, hosted free on GitHub Pages: NFL field positions, NBA shot charts and the Tour de France points race, all refreshed in under a second.",
+    "details": "Plain ES6 and CSS Grid throughout. NFL Live adds a tactical radar and a win-probability engine; NBA Live adds a shot chart and a Scorigami tracker; the cycling radar tracks the green jersey. Each passed contrast and responsive checks before anyone was allowed to look.",
+    "tech": [
+      "HTML5",
+      "CSS Grid",
+      "Vanilla JS",
+      "GitHub Pages",
+      "Live Telemetry"
+    ],
     "links": {
       "nfl_live": "https://martindavies-code.github.io/nfl-live-dashboard/",
       "nba_live": "https://martindavies-code.github.io/nba-live-dashboard/",
@@ -15,7 +21,9 @@
       "nfl": "https://github.com/martindavies-code/nfl-live-dashboard",
       "nba": "https://github.com/martindavies-code/nba-live-dashboard",
       "tdf": "https://github.com/martindavies-code/tdf-dashboard"
-    }
+    },
+    "image": "assets/experiments/tdf.jpg",
+    "imageAlt": "The Tour de France points-classification dashboard in its green-jersey theme"
   },
   {
     "id": "MJD-EXP-02",
@@ -23,9 +31,15 @@
     "title": "Sports Analysis",
     "category": "Empirical Data & Modelling",
     "status": "Active",
-    "summary": "Statistical studies that separate the quality of a decision from how well it was carried out, across the NFL, UFC and all four tiers of English football.",
-    "details": "Fourth Down Lab, inspired by Eyeshield 21, grades 1,718 NFL fourth-down decisions against win-probability models built in Python (nfl4th, nflfastR and XGBoost). A second study checks 31,881 UFC rounds for how often judges disagree and where their scoring looks odd. The Championship Formula covers 180 league tables from English tiers one to four, 1981 to 2026 (91,270 matches, 238,714 goals), with interactive charts of title races and survival lines, checked scorer records and a sortable archive. One toggle switches between official and on-pitch points; another changes the reading mode between Normal Person and Statistics Sicko.",
-    "tech": ["Python", "XGBoost", "TypeScript", "React", "Statistical Modelling"],
+    "summary": "Three statistical studies that separate a good decision from a lucky outcome, across American football, mixed martial arts and all four tiers of English football.",
+    "details": "The Fourth Down Lab grades 1,718 decisions; the UFC study re-scores 31,881 rounds; Championship Formula rebuilds 180 league tables (tiers one to four, 1981 to 2026) from 91,270 matches and 238,714 goals, for Normal Person and Statistics Sicko.",
+    "tech": [
+      "Python",
+      "XGBoost",
+      "TypeScript",
+      "React",
+      "Statistical Modelling"
+    ],
     "links": {
       "fourthdown_live": "https://martindavies-code.github.io/fourth-down-lab/",
       "fourthdown": "https://github.com/martindavies-code/fourth-down-lab",
@@ -33,7 +47,9 @@
       "ufc": "https://github.com/martindavies-code/ufc-judging-analysis",
       "championship_live": "https://martindavies-code.github.io/championship-formula/",
       "championship": "https://github.com/martindavies-code/championship-formula"
-    }
+    },
+    "image": "assets/experiments/fourthdown.jpg",
+    "imageAlt": "The Fourth Down Lab landing page, with manga-style artwork and a fourth-down decision grader"
   },
   {
     "id": "MJD-EXP-03",
@@ -41,13 +57,21 @@
     "title": "RhythmQuest",
     "category": "Neurodiverse-Friendly Web App",
     "status": "Live",
-    "summary": "A daily habit and task tracker for neurodiverse minds, built to work offline and to go easy on the senses, with a single-task focus view and optional low-pressure game elements.",
-    "details": "Built with React 19 and TypeScript, with Service Worker caching so that it works offline, and no cloud tracking. It has a step helper that runs on the device, a focus timer tied to a deadline that recovers interrupted sessions, streak shields, four illustrated companions that each grow through three stages, nine interface languages and adjustable reading settings, including the Lexend typeface.",
-    "tech": ["React 19", "TypeScript", "Local-First PWA", "Accessibility", "Vite"],
+    "summary": "A habit tracker built for neurodiverse minds, which asks for one task rather than forty, works offline and keeps its opinions about your streak to itself.",
+    "details": "React 19 and TypeScript with a Service Worker and no cloud tracking. A step helper breaks tasks down, a focus timer respects deadlines, streak shields forgive bad days, and four companions evolve through three stages in nine languages, set in Lexend.",
+    "tech": [
+      "React 19",
+      "TypeScript",
+      "Local-First PWA",
+      "Accessibility",
+      "Vite"
+    ],
     "links": {
       "live": "https://martindavies-code.github.io/neuro-action-tracker/",
       "github": "https://github.com/martindavies-code/neuro-action-tracker"
-    }
+    },
+    "image": "assets/experiments/rhythmquest.jpg",
+    "imageAlt": "The RhythmQuest home screen asking what one thing the user wants to do"
   },
   {
     "id": "MJD-EXP-04",
@@ -55,12 +79,20 @@
     "title": "Perfect Day Pong",
     "category": "Browser Game",
     "status": "Live",
-    "summary": "A 3D Pong roguelike in which you play John Birt, the BBC's Director-General in 1997, on a quest to rebrand the BBC. You beat the cast of the Perfect Day charity video one rally at a time. Licence fee in place of lives.",
-    "details": "Made to feel like room ten on the C64, only better. Each opponent is a performer from the song, the least known first, working up to Elton John, David Bowie and, last of all, Lou Reed. Matches use tennis scoring, called aloud by a robot that knows what love-all means. A well-timed click on contact adds power to your return, and three in a row sets you on fire. Between matches you buy upgrades, some of which survive defeat and some of which do not. The game starts in the slanted blocks of the 1988 BBC logo, with a vidiprinter on the title card. Beat Lou Reed and the rebrand is done: the upright 1997 look unlocks, and you can choose either for later runs. The music is generated as you play: spatial and bleepy, in time with the ball. It runs in the browser with a mouse or a touchscreen, and with a Bluetooth controller if you have one. No install, no server and no licence fee collected.",
-    "tech": ["Vanilla JS", "Canvas", "Web Audio", "Roguelike", "GitHub Pages"],
+    "summary": "A 3D Pong roguelike in which you play John Birt, rebranding the BBC in 1997 by beating the cast of Perfect Day at tennis scoring, one humiliated singer at a time.",
+    "details": "Opponents run up to Lou Reed. Instead of lives you lose licence fee, points follow tennis rules, and each victory moves the BBC logo from its 1988 look towards its 1997 one. Played in the browser, with no installation and no apology.",
+    "tech": [
+      "Vanilla JS",
+      "Canvas",
+      "Web Audio",
+      "Roguelike",
+      "GitHub Pages"
+    ],
     "links": {
       "live": "https://martindavies-code.github.io/perfect-day-pong/",
       "github": "https://github.com/martindavies-code/perfect-day-pong"
-    }
+    },
+    "image": "assets/experiments/pong.jpg",
+    "imageAlt": "A 3D Pong court mid-rally against Evan Dando in Perfect Day Pong"
   }
 ]
