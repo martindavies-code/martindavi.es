@@ -816,7 +816,7 @@ main {
 /* --- Section 02: Coding Experiments Grid --- */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   background-color: var(--bg-primary);
   border-top: 1px solid var(--border-color);
   border-left: 1px solid var(--border-color);
@@ -845,75 +845,69 @@ main {
   z-index: 2;
 }
 
-/* Flagship / Hero styling for Card 1 (Interactive Dashboards) */
-.project-card:first-child {
-  border-left: 4px solid var(--accent);
+/* Screenshot figures: hero image plus an optional strip of captioned tiles */
+.project-shots {
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
 }
 
-.project-card:first-child .card-cat::after {
-  content: " // FLAGSHIP R&D";
-  color: var(--accent);
+.project-shot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-shot-link {
+  display: block;
+  overflow: hidden;
+  outline-offset: -2px;
+}
+
+.project-shot-link:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background-color: var(--bg-secondary);
+}
+
+.project-shot-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  padding: var(--space-xs) var(--space-sm);
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-card);
 }
 
-@media (min-width: 1024px) {
-  .project-card:first-child {
-    grid-column: 1 / -1;
-  }
+.project-shot-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background-color: var(--border-color);
+  border-top: 1px solid var(--border-color);
+}
 
-  .project-card:first-child .card-content {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    grid-template-areas:
-      "cat      spec"
-      "title    spec"
-      "summary  spec"
-      "tags     spec";
-    gap: var(--space-xs) var(--space-lg);
-    align-items: start;
-    padding: var(--space-md);
-  }
+.project-shot-strip-1 {
+  grid-template-columns: 1fr;
+}
 
-  .project-card:first-child .card-category-tag {
-    grid-area: cat;
-    margin-bottom: 0;
-  }
+.project-shot-strip .project-shot {
+  background-color: var(--bg-card);
+}
 
-  .project-card:first-child .card-title {
-    grid-area: title;
-    font-size: var(--text-subhead);
-    margin-bottom: 0;
-  }
-
-  .project-card:first-child .card-summary {
-    grid-area: summary;
-    font-size: var(--text-body);
-    line-height: 1.6;
-    margin-bottom: 0;
-  }
-
-  .project-card:first-child .card-tags {
-    grid-area: tags;
-    margin-bottom: 0;
-  }
-
-  .project-card:first-child .card-details {
-    grid-area: spec;
-    margin-bottom: 0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background-color: var(--bg-secondary);
-    border-left: 3px solid var(--accent);
-    padding: var(--space-sm) var(--space-md);
-    font-size: var(--text-caption);
-    line-height: 1.6;
-  }
-
-  .project-card:first-child .card-links {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.project-card:hover .project-shot-hero img,
+.project-shot-link:hover img {
+  filter: brightness(1.06);
 }
 
 .card-top-bar {
@@ -1005,6 +999,7 @@ main {
 
 .card-links {
   display: grid;
+  margin-top: auto;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   border-top: 1px solid var(--border-color);
   background-color: var(--border-color);
@@ -1017,6 +1012,12 @@ main {
 
 .card-links.quad-links {
   grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 480px) {
+  .card-links.quad-links {
+    grid-template-columns: 1fr;
+  }
 }
 
 .card-link {
@@ -2797,21 +2798,3 @@ main {
 .consultancy-onwards {
   grid-template-columns: 1fr;
 }
-
-/* Experiments: screenshot-led 2x2 layout (overrides flagship layout) */
-.projects-grid { grid-template-columns: repeat(2, 1fr); }
-.projects-grid .project-card:first-child { grid-column: auto; border-left: 1px solid var(--border-color); }
-.projects-grid .project-card:first-child .card-cat::after { content: none; }
-.projects-grid .project-card:first-child .card-content { display: block; }
-.projects-grid .project-card:first-child .card-links { grid-template-columns: repeat(3, 1fr); }
-.project-shot { margin: 0; border-bottom: 1px solid var(--border-color); background: var(--bg-secondary, #111); aspect-ratio: 16 / 10; overflow: hidden; }
-.project-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 767px) {
-  .projects-grid { grid-template-columns: 1fr; }
-}
-.projects-grid .project-card:first-child .card-summary { font-size: inherit; line-height: inherit; margin-bottom: var(--space-md); }
-.projects-grid .project-card:first-child .card-category-tag { margin-bottom: var(--space-sm); }
-.projects-grid .project-card:first-child .card-details { margin-bottom: var(--space-md); padding-top: 0; }
-.projects-grid .project-card:first-child .card-tags { margin-bottom: var(--space-md); }
-.projects-grid .project-card:first-child .card-details { height: auto; display: block; padding: var(--space-sm) var(--space-md); }
-.projects-grid .project-card:first-child .card-title { margin-bottom: var(--space-sm); }

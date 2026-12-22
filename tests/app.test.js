@@ -2291,3 +2291,50 @@ describe('MD-05 Consultancy (Token Effort) regressions', () => {
     assert.match(styles, /@media\s*\(min-width:\s*481px\)\s+and\s+\(max-width:\s*579px\)\s*\{[\s\S]*\.chassis-nav\s+\.nav-link\s*\{[^}]*flex:\s*1\s+1\s+45%;/);
   });
 });
+
+describe('Experiments page screenshots and copy consistency', () => {
+  const projects = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'data/projects.json'), 'utf8'));
+
+  test('every project has screenshots that exist on disk, with alt text, labels and https live links', () => {
+    for (const project of projects) {
+      assert.ok(Array.isArray(project.images) && project.images.length >= 1, `${project.id} needs a screenshot`);
+      for (const img of project.images) {
+        assert.ok(fs.existsSync(path.resolve(process.cwd(), img.src)), `${img.src} is missing`);
+        assert.ok(img.alt && img.alt.length > 20, `${img.src} needs descriptive alt text`);
+        assert.ok(img.label, `${img.src} needs a caption label`);
+        if (img.href) {
+          assert.match(img.href, /^https:\/\//);
+          assert.ok(Object.values(project.links).includes(img.href), `${img.href} should match one of the project's links`);
+        }
+        assert.ok(fs.statSync(path.resolve(process.cwd(), img.src)).size < 150 * 1024, `${img.src} should stay under 150KB`);
+      }
+    }
+  });
+
+  test('summaries and details are of similar length and contain no em dashes', () => {
+    const within = (values, ratio) => Math.max(...values) / Math.min(...values) <= ratio;
+    assert.ok(within(projects.map(p => p.summary.length), 1.25), 'summaries should be about the same length');
+    assert.ok(within(projects.map(p => p.details.length), 1.25), 'details should be about the same length');
+    for (const p of projects) {
+      assert.doesNotMatch(`${p.summary} ${p.details}`, /\u2014/);
+    }
+  });
+
+  test('buildProjectCardHtml renders a hero, a captioned strip, lazy loading and safe links', () => {
+    const html = app.buildProjectCardHtml({
+      id: 'X', title: 'T', category: 'C', summary: 'S',
+      images: [
+        { src: 'a.jpg', alt: 'Hero "alt"', label: 'Hero', href: 'https://example.com/live' },
+        { src: 'b.jpg', alt: 'Tile', label: 'Tile <b>', href: 'javascript:alert(1)' }
+      ]
+    });
+    assert.match(html, /project-shot-hero/);
+    assert.match(html, /project-shot-strip-1/);
+    assert.match(html, /loading="lazy"/);
+    assert.match(html, /alt="Hero &quot;alt&quot;"/);
+    assert.match(html, /Tile &lt;b&gt;/);
+    assert.match(html, /href="https:\/\/example\.com\/live"/);
+    assert.doesNotMatch(html, /javascript:/);
+    assert.doesNotMatch(app.buildProjectCardHtml({ id: 'X', title: 'T', category: 'C', summary: 'S' }), /project-shots/);
+  });
+});

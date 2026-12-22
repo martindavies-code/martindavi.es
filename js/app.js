@@ -37,8 +37,26 @@ const FALLBACK_PROJECTS = [
       "nba": "https://github.com/martindavies-code/nba-live-dashboard",
       "tdf": "https://github.com/martindavies-code/tdf-dashboard"
     },
-    "image": "assets/experiments/tdf.jpg",
-    "imageAlt": "The Tour de France points-classification dashboard in its green-jersey theme"
+    "images": [
+      {
+        "src": "assets/experiments/tdf.jpg",
+        "alt": "The Tour de France points-classification dashboard in its green-jersey theme",
+        "label": "Fig. 1 // Tour de France points",
+        "href": "https://martindavies-code.github.io/tdf-dashboard/"
+      },
+      {
+        "src": "assets/experiments/nfl.jpg",
+        "alt": "NFL Live Command showing a final score between the Ravens and the Steelers",
+        "label": "NFL Live",
+        "href": "https://martindavies-code.github.io/nfl-live-dashboard/"
+      },
+      {
+        "src": "assets/experiments/nba.jpg",
+        "alt": "NBA Live Command showing a spotlight matchup between the Celtics and the Pistons",
+        "label": "NBA Live",
+        "href": "https://martindavies-code.github.io/nba-live-dashboard/"
+      }
+    ]
   },
   {
     "id": "MJD-EXP-02",
@@ -63,8 +81,26 @@ const FALLBACK_PROJECTS = [
       "championship_live": "https://martindavies-code.github.io/championship-formula/",
       "championship": "https://github.com/martindavies-code/championship-formula"
     },
-    "image": "assets/experiments/fourthdown.jpg",
-    "imageAlt": "The Fourth Down Lab landing page, with manga-style artwork and a fourth-down decision grader"
+    "images": [
+      {
+        "src": "assets/experiments/fourthdown.jpg",
+        "alt": "The Fourth Down Lab landing page, with manga-style artwork and a fourth-down decision grader",
+        "label": "Fig. 2 // Fourth Down Lab",
+        "href": "https://martindavies-code.github.io/fourth-down-lab/"
+      },
+      {
+        "src": "assets/experiments/ufc.jpg",
+        "alt": "The UFC judging audit, showing its Dissenter Index",
+        "label": "UFC Audit",
+        "href": "https://martindavies-code.github.io/ufc-judging-analysis/"
+      },
+      {
+        "src": "assets/experiments/championship.jpg",
+        "alt": "The Championship Formula landing page in blue and red retro styling",
+        "label": "Championship Formula",
+        "href": "https://martindavies-code.github.io/championship-formula/"
+      }
+    ]
   },
   {
     "id": "MJD-EXP-03",
@@ -73,7 +109,7 @@ const FALLBACK_PROJECTS = [
     "category": "Neurodiverse-Friendly Web App",
     "status": "Live",
     "summary": "A habit tracker built for neurodiverse minds, which asks for one task rather than forty, works offline and keeps its opinions about your streak to itself.",
-    "details": "React 19 and TypeScript with a Service Worker and no cloud tracking. A step helper breaks tasks down, a focus timer respects deadlines, streak shields forgive bad days, and four companions evolve through three stages in nine languages, set in Lexend.",
+    "details": "React 19 and TypeScript, with a Service Worker and no cloud tracking. A step helper breaks tasks down, a focus timer respects deadlines, streak shields forgive bad days and four companions grow through three stages. Nine languages, set in Lexend.",
     "tech": [
       "React 19",
       "TypeScript",
@@ -85,8 +121,14 @@ const FALLBACK_PROJECTS = [
       "live": "https://martindavies-code.github.io/neuro-action-tracker/",
       "github": "https://github.com/martindavies-code/neuro-action-tracker"
     },
-    "image": "assets/experiments/rhythmquest.jpg",
-    "imageAlt": "The RhythmQuest home screen asking what one thing the user wants to do"
+    "images": [
+      {
+        "src": "assets/experiments/rhythmquest.jpg",
+        "alt": "The RhythmQuest home screen asking what one thing the user wants to do",
+        "label": "Fig. 3 // RhythmQuest home",
+        "href": "https://martindavies-code.github.io/neuro-action-tracker/"
+      }
+    ]
   },
   {
     "id": "MJD-EXP-04",
@@ -107,8 +149,14 @@ const FALLBACK_PROJECTS = [
       "live": "https://martindavies-code.github.io/perfect-day-pong/",
       "github": "https://github.com/martindavies-code/perfect-day-pong"
     },
-    "image": "assets/experiments/pong.jpg",
-    "imageAlt": "A 3D Pong court mid-rally against Evan Dando in Perfect Day Pong"
+    "images": [
+      {
+        "src": "assets/experiments/pong.jpg",
+        "alt": "A 3D Pong court mid-rally against Evan Dando in Perfect Day Pong",
+        "label": "Fig. 4 // The court, mid-rally",
+        "href": "https://martindavies-code.github.io/perfect-day-pong/"
+      }
+    ]
   }
 ]
 
@@ -586,6 +634,37 @@ async function fetchJsonWithRetry(url, options = {}, { timeoutMs = 5000, maxRetr
 /* --- Pure HTML Template Builders --- */
 
 /**
+ * Generates the screenshot block for a project card: the first image is the
+ * hero, any further images form a strip of captioned tiles. Images with an
+ * `href` link out to the live app; every image is lazy-loaded.
+ * @param {any} item
+ * @returns {string}
+ */
+function buildProjectShotsHtml(item) {
+  const images = Array.isArray(item.images)
+    ? item.images.filter((/** @type {any} */ img) => img && typeof img.src === 'string' && img.src.trim())
+    : [];
+  if (images.length === 0) return '';
+
+  const shotHtml = (/** @type {any} */ img, /** @type {boolean} */ isHero) => {
+    const dims = isHero ? 'width="1000" height="625"' : 'width="640" height="400"';
+    const picture = `<img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || item.title)}" ${dims} loading="lazy" decoding="async">`;
+    const caption = img.label ? `<figcaption class="project-shot-label">${escapeHtml(img.label)}</figcaption>` : '';
+    const href = typeof img.href === 'string' && img.href.trim() ? sanitizeUrl(img.href, false) : '';
+    const inner = href
+      ? `<a class="project-shot-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${picture}</a>`
+      : picture;
+    return `<figure class="project-shot${isHero ? ' project-shot-hero' : ''}">${inner}${caption}</figure>`;
+  };
+
+  const [hero, ...rest] = images;
+  const strip = rest.length > 0
+    ? `<div class="project-shot-strip project-shot-strip-${Math.min(rest.length, 3)}">${rest.map((/** @type {any} */ img) => shotHtml(img, false)).join('')}</div>`
+    : '';
+  return `<div class="project-shots">${shotHtml(hero, true)}${strip}</div>`;
+}
+
+/**
  * Generates markup for a project card.
  * @param {any} item
  * @returns {string}
@@ -622,9 +701,7 @@ function buildProjectCardHtml(item) {
     `;
   }
 
-  const imageHtml = typeof item.image === 'string' && item.image
-    ? `<figure class="project-shot"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}" width="1000" height="625" loading="lazy" decoding="async"></figure>`
-    : '';
+  const imageHtml = buildProjectShotsHtml(item);
 
   return `
     <article class="project-card" data-category="${escapeHtml(item.category)}">

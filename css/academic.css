@@ -455,20 +455,27 @@ html.academic-mode .project-card {
   outline: none !important;
 }
 
-html.academic-mode .project-card:first-child {
-  border-left: 1px solid #888888 !important;
-}
-
-html.academic-mode .project-card:first-child .card-content {
-  display: block !important;
-  padding: 0 !important;
-}
-
-html.academic-mode .project-card:first-child .card-details {
-  border-left: none !important;
+html.academic-mode .project-shots {
+  border: none !important;
   background: transparent !important;
-  padding: 6px 0 !important;
-  height: auto !important;
+  margin-bottom: 8px !important;
+}
+
+html.academic-mode .project-shot-strip {
+  display: none !important;
+}
+
+html.academic-mode .project-shot {
+  display: block !important;
+  max-width: 280px !important;
+}
+
+html.academic-mode .project-shot-label {
+  background: transparent !important;
+  border: none !important;
+  color: #444444 !important;
+  padding: 2px 0 !important;
+  text-transform: none !important;
 }
 
 html.academic-mode .card-top-bar {
