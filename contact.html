@@ -183,7 +183,15 @@
               <span class="mono-code">W3F-DIRECT</span>
             </div>
 
-            <form id="contact-form" class="industrial-form" novalidate>
+            <noscript>
+              <div class="nojs-fallback">
+                <p>The contact form needs JavaScript. <a href="https://bsky.app/profile/martindavi.es" target="_blank" rel="noopener noreferrer">Message me on Bluesky instead &nearr;</a></p>
+              </div>
+            </noscript>
+
+            <form id="contact-form" class="industrial-form" novalidate hidden>
+              <p class="form-disclosure">Messages are sent via Web3Forms to Martin&apos;s inbox. Please do not include invoice numbers, passwords or access codes.</p>
+
               <!-- Web3Forms Access Key & Honeypot -->
               <input type="hidden" name="access_key" value="f186f71c-0c63-4ea6-b656-9c6cecf4888b">
               <label for="form-botcheck" class="hidden">Bot verification - leave blank</label>
@@ -215,12 +223,12 @@
                 <label for="form-message" class="form-label">
                   <span class="label-code">04</span> MESSAGE // TRANSMISSION BODY
                 </label>
-                <textarea id="form-message" name="message" class="form-textarea" rows="5" required maxlength="5000" placeholder="Please state your enquiry, project requirements, or misdirected invoice details..."></textarea>
+                <textarea id="form-message" name="message" class="form-textarea" rows="5" required maxlength="5000" placeholder="Write your message here. Please do not include invoice numbers, passwords or access codes."></textarea>
               </div>
 
               <div class="form-footer">
                 <button type="submit" id="submit-btn" class="btn btn-primary submit-btn">
-                  <span class="btn-text">TRANSMIT MESSAGE &rarr;</span>
+                  <span class="btn-text">Send message</span>
                 </button>
               </div>
 
@@ -247,7 +255,7 @@
                 <a href="https://bsky.app/profile/martindavi.es" target="_blank" rel="noopener noreferrer" class="btn btn-primary bsky-btn">
                   CONNECT ON BLUESKY &nearr;
                 </a>
-                <button type="button" class="btn btn-secondary copy-handle-btn" id="copy-handle-btn" data-copy="@martindavi.es" aria-label="Copy Bluesky handle to clipboard">
+                <button type="button" class="btn btn-secondary copy-handle-btn" id="copy-handle-btn" data-copy="@martindavi.es" aria-label="Copy handle: @martindavi.es">
                   <span class="copy-btn-text">[COPY HANDLE]</span>
                 </button>
                 <span id="copy-status" class="visually-hidden" role="status" aria-live="polite"></span>

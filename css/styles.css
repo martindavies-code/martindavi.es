@@ -28,6 +28,7 @@
   --accent: #FF4F00;                                 /* International Orange */
   --accent-contrast: #121212;                        /* WCAG AA (5.74:1) on International Orange */
   --accent-text: #B83800;                            /* WCAG AA (5.20:1) on warm archival paper */
+  --accent-on-inverse: #FF4F00;                      /* WCAG AA (5.68:1) on inverted dark header */
   --signal-ok: #00754A;                              /* WCAG AA (4.65:1) on warm archival paper */
   --signal-err: #C02020;                             /* WCAG AA (5.20:1) on warm archival paper */
 
@@ -47,6 +48,7 @@
   --accent: #FF4F00;
   --accent-contrast: #121212;
   --accent-text: #FF4F00;                            /* WCAG AA (5.74:1) on matte cassette carbon */
+  --accent-on-inverse: #B83800;                      /* WCAG AA (5.17:1) on inverted cream header */
   --signal-ok: #10B981;
   --signal-err: #EF4444;
 }
@@ -109,7 +111,7 @@ body {
   top: -100px;
   left: var(--space-sm);
   z-index: 9999;
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   color: var(--accent-contrast);
   padding: 8px 16px;
   font-family: var(--font-mono);
@@ -181,7 +183,7 @@ main:focus {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   color: var(--accent-contrast);
   padding: 4px var(--space-xs);
   letter-spacing: 0.05em;
@@ -265,7 +267,7 @@ main:focus {
 
 .nav-link:hover, .nav-link:focus {
   color: var(--ink-primary);
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   background-color: var(--bg-primary);
 }
 
@@ -321,7 +323,7 @@ main:focus {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.05em;
 }
 
@@ -363,7 +365,7 @@ main:focus {
 .dir-card-link:hover,
 .dir-card-link:focus,
 .dir-card-link:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   background-color: var(--bg-secondary);
 }
 
@@ -378,7 +380,7 @@ main:focus {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .dir-card-link .dir-card-name {
@@ -414,7 +416,7 @@ main:focus {
 
 .theme-toggle-btn:hover,
 .theme-toggle-btn:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   outline: none;
 }
 
@@ -454,12 +456,12 @@ main:focus {
 
 .theme-opt.inactive {
   color: var(--ink-secondary);
-  opacity: 0.55;
+  border: 1px solid transparent;
 }
 
 .theme-toggle-btn:hover .theme-opt.inactive {
   opacity: 1;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .theme-led {
@@ -472,8 +474,8 @@ main:focus {
 }
 
 .theme-opt.active .theme-led {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--accent-text);
+  border-color: var(--accent-text);
   box-shadow: 0 0 6px var(--accent);
 }
 
@@ -483,7 +485,7 @@ main:focus {
 }
 
 .theme-sep {
-  color: var(--border-color);
+  color: var(--ink-secondary);
   font-size: var(--text-caption);
   -webkit-user-select: none;
   user-select: none;
@@ -512,7 +514,7 @@ main {
 .section-header .cat-num {
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.05em;
 }
 
@@ -541,7 +543,7 @@ main {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.05em;
   display: block;
 }
@@ -568,7 +570,7 @@ main {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   background-color: var(--bg-secondary);
-  color: var(--accent);
+  color: var(--accent-text);
   padding: 2px 6px;
   border: 1px solid var(--border-color);
   font-weight: 600;
@@ -646,7 +648,7 @@ main {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.05em;
   line-height: 1.2;
 }
@@ -694,14 +696,14 @@ main {
 .about-bio-body a {
   color: var(--ink-primary);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--accent-text);
   text-underline-offset: 3px;
   font-weight: 600;
   transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
 }
 
 .about-bio-body a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Telemetry Strip */
@@ -729,7 +731,7 @@ main {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.05em;
   line-height: 1.2;
 }
@@ -783,7 +785,7 @@ main {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.05em;
   line-height: 1.2;
   margin-bottom: 2px;
@@ -800,7 +802,7 @@ main {
 .spec-val a {
   color: var(--ink-primary);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--accent-text);
   text-underline-offset: 3px;
   font-family: var(--font-mono);
   font-weight: 700;
@@ -810,7 +812,7 @@ main {
 }
 
 .spec-val a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* --- Section 02: Coding Experiments Grid --- */
@@ -929,7 +931,7 @@ main {
 .card-cat {
   font-weight: 700;
   font-size: var(--text-caption);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .card-date {
@@ -949,7 +951,7 @@ main {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 4px;
@@ -1081,7 +1083,7 @@ main {
   top: 0;
   left: 0;
   right: 0;
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   color: var(--accent-contrast);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
@@ -1096,7 +1098,7 @@ main {
 
 .featured-tag {
   display: inline-block;
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   color: var(--accent-contrast);
   font-size: var(--text-caption);
   font-weight: 700;
@@ -1119,7 +1121,7 @@ main {
 
 .short-index {
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .short-date {
@@ -1180,7 +1182,7 @@ main {
 }
 
 .play-badge {
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   color: var(--accent-contrast);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
@@ -1247,7 +1249,7 @@ main {
 }
 
 .radar-dot {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--text-header);
   line-height: 1;
 }
@@ -1256,7 +1258,7 @@ main {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.08em;
   margin-bottom: var(--space-xs);
 }
@@ -1271,7 +1273,7 @@ main {
 }
 
 .dispatch-submit-link {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .dispatch-submit-link:hover {
@@ -1334,7 +1336,7 @@ main {
 }
 
 .yt-fallback-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* --- Section 04: Spotify Playlists Grid --- */
@@ -1384,7 +1386,7 @@ main {
 
 .playlist-cat {
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .playlist-cover-wrapper {
@@ -1428,7 +1430,7 @@ main {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 4px;
@@ -1464,7 +1466,7 @@ main {
   min-height: 44px;
   padding: var(--space-xs) 6px;
   text-align: center;
-  color: var(--accent);
+  color: var(--accent-text);
   background-color: var(--bg-card);
   border: none;
   border-right: 1px solid var(--border-color);
@@ -1478,13 +1480,17 @@ main {
 }
 
 .spotify-preview-btn:hover {
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   color: var(--accent-contrast);
 }
 
 .spotify-preview-btn.preview-active {
   background-color: var(--signal-ok);
   color: #FFFFFF;
+}
+
+[data-theme="dark"] .spotify-preview-btn.preview-active {
+  color: #121212;
 }
 
 .spotify-embed-iframe {
@@ -1913,7 +1919,7 @@ main {
 }
 
 .panel-header .mono-code {
-  color: var(--accent);
+  color: var(--accent-on-inverse);
 }
 
 .industrial-form {
@@ -1935,7 +1941,7 @@ main {
 }
 
 .label-code {
-  color: var(--accent);
+  color: var(--accent-text);
   margin-right: 4px;
 }
 
@@ -1953,7 +1959,7 @@ main {
 }
 
 .form-input:focus, .form-textarea:focus {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   box-shadow: 0 0 0 1px var(--accent);
 }
 
@@ -1988,9 +1994,9 @@ main {
 }
 
 .btn-primary:hover, .btn-primary:focus {
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   color: var(--accent-contrast);
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   box-shadow: 2px 2px 0 var(--border-color);
 }
 
@@ -2014,8 +2020,8 @@ main {
 
 .form-status.status-sending {
   background-color: var(--bg-secondary);
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 
 .form-status.status-success {
@@ -2050,7 +2056,7 @@ main {
 }
 
 .dossier-header .badge {
-  color: var(--accent);
+  color: var(--accent-on-inverse);
 }
 
 .bsky-card {
@@ -2065,7 +2071,7 @@ main {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 4px;
 }
 
@@ -2114,9 +2120,9 @@ main {
 }
 
 .copy-handle-btn:hover {
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   color: var(--accent-contrast);
-  border-color: var(--accent);
+  border-color: var(--accent-text);
 }
 
 .copy-handle-btn.copied {
@@ -2151,7 +2157,7 @@ main {
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .hazard-symbol {
@@ -2193,7 +2199,7 @@ main {
 
 .footer-cat {
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .footer-copy {
@@ -2229,7 +2235,7 @@ main {
 
 .hotkeys-toggle-btn:hover,
 .hotkeys-toggle-btn:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
   color: var(--ink-primary);
   background-color: var(--bg-secondary);
   outline: 2px solid var(--accent);
@@ -2298,7 +2304,7 @@ main {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--accent);
+  background-color: var(--accent-text);
 }
 
 /* Compact 1280px-1359px laptop header so longer page badges fit on Row 1 */
@@ -2797,4 +2803,36 @@ main {
 
 .consultancy-onwards {
   grid-template-columns: 1fr;
+}
+
+/* Plain delivery disclosure and no-JS fallback notices */
+.form-disclosure {
+  font-size: var(--text-caption);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--space-sm);
+}
+
+.nojs-fallback {
+  padding: var(--space-sm);
+  font-size: var(--text-body);
+  color: var(--ink-primary);
+}
+
+.nojs-fallback a,
+.nojs-list a {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.nojs-list {
+  grid-column: 1 / -1;
+  text-align: left;
+  padding: var(--space-md);
+}
+
+.nojs-list ul {
+  margin-top: var(--space-xs);
+  padding-left: var(--space-md);
+  line-height: 1.8;
 }

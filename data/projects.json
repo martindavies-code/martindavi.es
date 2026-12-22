@@ -5,8 +5,8 @@
     "title": "Live Sports Dashboards",
     "category": "Frontend & Live Data",
     "status": "Active",
-    "summary": "Three static dashboards, no frameworks, hosted free on GitHub Pages: NFL field positions, NBA shot charts and the Tour de France points race, all refreshed in under a second.",
-    "details": "Plain ES6 and CSS Grid throughout. NFL Live adds a tactical radar and a win-probability engine; NBA Live adds a shot chart and a Scorigami tracker; the cycling radar tracks the green jersey. Each passed contrast and responsive checks before anyone was allowed to look.",
+    "summary": "Three static dashboards with no frameworks, hosted on GitHub Pages: NFL field positions, NBA shot charts and the Tour de France points race, all built to run in the browser.",
+    "details": "Plain ES6 and CSS Grid throughout. NFL Live tracks drives with a tactical radar and win-probability view; NBA Live pairs a shot chart with a Scorigami tracker; the cycling dashboard follows the green-jersey race across every stage.",
     "tech": [
       "HTML5",
       "CSS Grid",
@@ -27,7 +27,8 @@
         "src": "assets/experiments/tdf.jpg",
         "alt": "The Tour de France points-classification dashboard in its green-jersey theme",
         "label": "Fig. 1 // Tour de France points",
-        "href": "https://martindavies-code.github.io/tdf-dashboard/"
+        "href": "https://martindavies-code.github.io/tdf-dashboard/",
+        "academicSrc": "assets/experiments-academic/tdf.jpg"
       },
       {
         "src": "assets/experiments/nfl.jpg",
@@ -37,8 +38,8 @@
       },
       {
         "src": "assets/experiments/nba.jpg",
-        "alt": "NBA Live Command showing a spotlight matchup between the Celtics and the Pistons",
-        "label": "NBA Live",
+        "alt": "NBA Live Command demo-mode screenshot showing sample fixtures between the Celtics and the Pistons",
+        "label": "NBA Live (demo data)",
         "href": "https://martindavies-code.github.io/nba-live-dashboard/"
       }
     ]
@@ -50,7 +51,7 @@
     "category": "Empirical Data & Modelling",
     "status": "Active",
     "summary": "Three statistical studies that separate a good decision from a lucky outcome, across American football, mixed martial arts and all four tiers of English football.",
-    "details": "The Fourth Down Lab grades 1,718 decisions; the UFC study re-scores 31,881 rounds; Championship Formula rebuilds 180 league tables (tiers one to four, 1981 to 2026) from 91,270 matches and 238,714 goals, for Normal Person and Statistics Sicko.",
+    "details": "Fourth Down Lab scores 3,177 decisions (as of 21 Dec 2026); the UFC study re-scores 32,876 rounds; Championship Formula covers 178 league tables (1981 to 2026, 90,430 matches, 236,562 goals) for Normal Person and Statistics Sicko.",
     "tech": [
       "Python",
       "XGBoost",
@@ -71,7 +72,8 @@
         "src": "assets/experiments/fourthdown.jpg",
         "alt": "The Fourth Down Lab landing page, with manga-style artwork and a fourth-down decision grader",
         "label": "Fig. 2 // Fourth Down Lab",
-        "href": "https://martindavies-code.github.io/fourth-down-lab/"
+        "href": "https://martindavies-code.github.io/fourth-down-lab/",
+        "academicSrc": "assets/experiments-academic/fourthdown.jpg"
       },
       {
         "src": "assets/experiments/ufc.jpg",
@@ -111,7 +113,8 @@
         "src": "assets/experiments/rhythmquest.jpg",
         "alt": "The RhythmQuest home screen asking what one thing the user wants to do",
         "label": "Fig. 3 // RhythmQuest home",
-        "href": "https://martindavies-code.github.io/neuro-action-tracker/"
+        "href": "https://martindavies-code.github.io/neuro-action-tracker/",
+        "academicSrc": "assets/experiments-academic/rhythmquest.jpg"
       }
     ]
   },
@@ -121,7 +124,7 @@
     "title": "Perfect Day Pong",
     "category": "Browser Game",
     "status": "Live",
-    "summary": "A 3D Pong roguelike in which you play John Birt, rebranding the BBC in 1997 by beating the cast of Perfect Day at tennis scoring, one humiliated singer at a time.",
+    "summary": "A 3D Pong roguelike in which you play John Birt, rebranding the BBC in 1997 by beating the cast of Perfect Day in matches scored like tennis, one singer at a time.",
     "details": "Opponents run up to Lou Reed. Instead of lives you lose licence fee, points follow tennis rules, and each victory moves the BBC logo from its 1988 look towards its 1997 one. Played in the browser, with no installation and no apology.",
     "tech": [
       "Vanilla JS",
@@ -139,7 +142,8 @@
         "src": "assets/experiments/pong.jpg",
         "alt": "A 3D Pong court mid-rally against Evan Dando in Perfect Day Pong",
         "label": "Fig. 4 // The court, mid-rally",
-        "href": "https://martindavies-code.github.io/perfect-day-pong/"
+        "href": "https://martindavies-code.github.io/perfect-day-pong/",
+        "academicSrc": "assets/experiments-academic/pong.jpg"
       }
     ]
   }

@@ -20,8 +20,8 @@ const FALLBACK_PROJECTS = [
     "title": "Live Sports Dashboards",
     "category": "Frontend & Live Data",
     "status": "Active",
-    "summary": "Three static dashboards, no frameworks, hosted free on GitHub Pages: NFL field positions, NBA shot charts and the Tour de France points race, all refreshed in under a second.",
-    "details": "Plain ES6 and CSS Grid throughout. NFL Live adds a tactical radar and a win-probability engine; NBA Live adds a shot chart and a Scorigami tracker; the cycling radar tracks the green jersey. Each passed contrast and responsive checks before anyone was allowed to look.",
+    "summary": "Three static dashboards with no frameworks, hosted on GitHub Pages: NFL field positions, NBA shot charts and the Tour de France points race, all built to run in the browser.",
+    "details": "Plain ES6 and CSS Grid throughout. NFL Live tracks drives with a tactical radar and win-probability view; NBA Live pairs a shot chart with a Scorigami tracker; the cycling dashboard follows the green-jersey race across every stage.",
     "tech": [
       "HTML5",
       "CSS Grid",
@@ -42,7 +42,8 @@ const FALLBACK_PROJECTS = [
         "src": "assets/experiments/tdf.jpg",
         "alt": "The Tour de France points-classification dashboard in its green-jersey theme",
         "label": "Fig. 1 // Tour de France points",
-        "href": "https://martindavies-code.github.io/tdf-dashboard/"
+        "href": "https://martindavies-code.github.io/tdf-dashboard/",
+        "academicSrc": "assets/experiments-academic/tdf.jpg"
       },
       {
         "src": "assets/experiments/nfl.jpg",
@@ -52,8 +53,8 @@ const FALLBACK_PROJECTS = [
       },
       {
         "src": "assets/experiments/nba.jpg",
-        "alt": "NBA Live Command showing a spotlight matchup between the Celtics and the Pistons",
-        "label": "NBA Live",
+        "alt": "NBA Live Command demo-mode screenshot showing sample fixtures between the Celtics and the Pistons",
+        "label": "NBA Live (demo data)",
         "href": "https://martindavies-code.github.io/nba-live-dashboard/"
       }
     ]
@@ -65,7 +66,7 @@ const FALLBACK_PROJECTS = [
     "category": "Empirical Data & Modelling",
     "status": "Active",
     "summary": "Three statistical studies that separate a good decision from a lucky outcome, across American football, mixed martial arts and all four tiers of English football.",
-    "details": "The Fourth Down Lab grades 1,718 decisions; the UFC study re-scores 31,881 rounds; Championship Formula rebuilds 180 league tables (tiers one to four, 1981 to 2026) from 91,270 matches and 238,714 goals, for Normal Person and Statistics Sicko.",
+    "details": "Fourth Down Lab scores 3,177 decisions (as of 21 Dec 2026); the UFC study re-scores 32,876 rounds; Championship Formula covers 178 league tables (1981 to 2026, 90,430 matches, 236,562 goals) for Normal Person and Statistics Sicko.",
     "tech": [
       "Python",
       "XGBoost",
@@ -86,7 +87,8 @@ const FALLBACK_PROJECTS = [
         "src": "assets/experiments/fourthdown.jpg",
         "alt": "The Fourth Down Lab landing page, with manga-style artwork and a fourth-down decision grader",
         "label": "Fig. 2 // Fourth Down Lab",
-        "href": "https://martindavies-code.github.io/fourth-down-lab/"
+        "href": "https://martindavies-code.github.io/fourth-down-lab/",
+        "academicSrc": "assets/experiments-academic/fourthdown.jpg"
       },
       {
         "src": "assets/experiments/ufc.jpg",
@@ -126,7 +128,8 @@ const FALLBACK_PROJECTS = [
         "src": "assets/experiments/rhythmquest.jpg",
         "alt": "The RhythmQuest home screen asking what one thing the user wants to do",
         "label": "Fig. 3 // RhythmQuest home",
-        "href": "https://martindavies-code.github.io/neuro-action-tracker/"
+        "href": "https://martindavies-code.github.io/neuro-action-tracker/",
+        "academicSrc": "assets/experiments-academic/rhythmquest.jpg"
       }
     ]
   },
@@ -136,7 +139,7 @@ const FALLBACK_PROJECTS = [
     "title": "Perfect Day Pong",
     "category": "Browser Game",
     "status": "Live",
-    "summary": "A 3D Pong roguelike in which you play John Birt, rebranding the BBC in 1997 by beating the cast of Perfect Day at tennis scoring, one humiliated singer at a time.",
+    "summary": "A 3D Pong roguelike in which you play John Birt, rebranding the BBC in 1997 by beating the cast of Perfect Day in matches scored like tennis, one singer at a time.",
     "details": "Opponents run up to Lou Reed. Instead of lives you lose licence fee, points follow tennis rules, and each victory moves the BBC logo from its 1988 look towards its 1997 one. Played in the browser, with no installation and no apology.",
     "tech": [
       "Vanilla JS",
@@ -154,7 +157,8 @@ const FALLBACK_PROJECTS = [
         "src": "assets/experiments/pong.jpg",
         "alt": "A 3D Pong court mid-rally against Evan Dando in Perfect Day Pong",
         "label": "Fig. 4 // The court, mid-rally",
-        "href": "https://martindavies-code.github.io/perfect-day-pong/"
+        "href": "https://martindavies-code.github.io/perfect-day-pong/",
+        "academicSrc": "assets/experiments-academic/pong.jpg"
       }
     ]
   }
@@ -640,15 +644,26 @@ async function fetchJsonWithRetry(url, options = {}, { timeoutMs = 5000, maxRetr
  * @param {any} item
  * @returns {string}
  */
-function buildProjectShotsHtml(item) {
+function buildProjectShotsHtml(item, doc = (typeof document !== 'undefined' ? document : null), isFirstCard = false) {
   const images = Array.isArray(item.images)
     ? item.images.filter((/** @type {any} */ img) => img && typeof img.src === 'string' && img.src.trim())
     : [];
   if (images.length === 0) return '';
 
+  const academic = isAcademicMode(doc);
+
   const shotHtml = (/** @type {any} */ img, /** @type {boolean} */ isHero) => {
-    const dims = isHero ? 'width="1000" height="625"' : 'width="640" height="400"';
-    const picture = `<img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || item.title)}" ${dims} loading="lazy" decoding="async">`;
+    const normalSrc = img.src;
+    const acadSrc = typeof img.academicSrc === 'string' && img.academicSrc.trim() ? img.academicSrc : normalSrc;
+    const activeSrc = (isHero && academic) ? acadSrc : normalSrc;
+    const dims = isHero
+      ? (academic ? 'width="360" height="225"' : 'width="1000" height="625"')
+      : 'width="640" height="400"';
+    const dataAttrs = isHero && acadSrc !== normalSrc
+      ? ` data-normal-src="${escapeHtml(normalSrc)}" data-academic-src="${escapeHtml(acadSrc)}"`
+      : '';
+    const loadingAttr = (isHero && isFirstCard) ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+    const picture = `<img src="${escapeHtml(activeSrc)}" alt="${escapeHtml(img.alt || item.title)}" ${dims}${dataAttrs} ${loadingAttr} decoding="async">`;
     const caption = img.label ? `<figcaption class="project-shot-label">${escapeHtml(img.label)}</figcaption>` : '';
     const href = typeof img.href === 'string' && img.href.trim() ? sanitizeUrl(img.href, false) : '';
     const inner = href
@@ -667,9 +682,11 @@ function buildProjectShotsHtml(item) {
 /**
  * Generates markup for a project card.
  * @param {any} item
+ * @param {number} [index=0]
+ * @param {Document | null} [doc]
  * @returns {string}
  */
-function buildProjectCardHtml(item) {
+function buildProjectCardHtml(item, index = 0, doc = (typeof document !== 'undefined' ? document : null)) {
   const itemId = item.id || item.catalogue || 'MJD-EXP';
   const itemDate = item.date || '';
   const itemTech = Array.isArray(item.tech) ? item.tech : (Array.isArray(item.tags) ? item.tags : []);
@@ -701,7 +718,7 @@ function buildProjectCardHtml(item) {
     `;
   }
 
-  const imageHtml = buildProjectShotsHtml(item);
+  const imageHtml = buildProjectShotsHtml(item, doc, index === 0);
 
   return `
     <article class="project-card" data-category="${escapeHtml(item.category)}">
@@ -773,7 +790,7 @@ function buildShortCardHtml(item, index, doc = (typeof document !== 'undefined' 
           type="button"
           data-video-id="${escapeHtml(videoId)}"
           data-title="${escapedTitle}"
-          aria-label="Play YouTube Short: ${escapedTitle}">
+          aria-label="Play Shorts: ${escapedTitle}">
           <img
             src="${thumbSrc}"
             alt="Thumbnail for ${escapedTitle}"
@@ -786,7 +803,7 @@ function buildShortCardHtml(item, index, doc = (typeof document !== 'undefined' 
               <span class="play-icon">&#9654;</span> PLAY SHORTS
             </span>
           </div>
-          <span class="genre-tag">${escapedGenre}</span>
+          <span class="genre-tag" aria-hidden="true">${escapedGenre}</span>
         </button>
       </div>
 
@@ -890,23 +907,23 @@ function buildPlaylistCardHtml(item, doc = (typeof document !== 'undefined' ? do
       </div>
 
       <div class="playlist-footer">
-        ${embedUrl ? `
-          <button
-            type="button"
-            class="spotify-preview-btn"
-            data-embed-url="${escapeHtml(embedUrl)}"
-            aria-label="Load instant audio preview player for ${escapedTitle}">
-            <span class="preview-btn-icon">&#9654;</span> INSTANT PREVIEW
-          </button>
-        ` : ''}
         <a
           href="${escapeHtml(safeUrl)}"
           target="_blank"
           rel="noopener noreferrer"
           class="spotify-btn"
-          aria-label="Open ${escapedTitle} on Spotify">
+          aria-label="Open in Spotify: ${escapedTitle}">
           OPEN IN SPOTIFY &nearr;
         </a>
+        ${embedUrl ? `
+          <button
+            type="button"
+            class="spotify-preview-btn"
+            data-embed-url="${escapeHtml(embedUrl)}"
+            aria-label="Instant preview: ${escapedTitle}">
+            <span class="preview-btn-icon">&#9654;</span> INSTANT PREVIEW
+          </button>
+        ` : ''}
       </div>
     </article>
   `;
@@ -1047,12 +1064,34 @@ function initAcademicMode(doc = (typeof document !== 'undefined' ? document : nu
       });
     }
 
-    // Dynamic re-render if data already present
-    if (doc.getElementById('wrong-martin-grid') && wrongMartinData && wrongMartinData.length > 0) {
-      renderWrongMartin(doc);
-    }
-    if (doc.getElementById('playlists-grid') && playlistsData && playlistsData.length > 0) {
-      renderPlaylists(doc);
+    // In-place thumbnail swaps so active iframes are never torn down
+    if (typeof doc.querySelectorAll === 'function') {
+      doc.querySelectorAll('.short-card .yt-facade img').forEach((img) => {
+        const facade = typeof img.closest === 'function' ? img.closest('.yt-facade') : null;
+        const vid = facade && typeof facade.getAttribute === 'function' ? facade.getAttribute('data-video-id') : '';
+        if (!vid || !isValidVideoId(vid)) return;
+        img.src = enabled ? `./assets/shorts-academic/${vid}.jpg` : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
+        img.width = enabled ? 240 : 480;
+        img.height = enabled ? 426 : 854;
+      });
+      doc.querySelectorAll('.playlist-card .playlist-cover-img').forEach((img) => {
+        const card = typeof img.closest === 'function' ? img.closest('.playlist-card') : null;
+        const cat = card && typeof card.querySelector === 'function' ? card.querySelector('.playlist-cat') : null;
+        const plId = cat && cat.textContent ? cat.textContent.trim() : '';
+        const match = playlistsData.find((p) => p.id === plId);
+        if (!match) return;
+        img.src = enabled ? `./assets/playlists-academic/${plId}.jpg` : sanitizeUrl(match.cover, true);
+        img.width = enabled ? 260 : 640;
+        img.height = enabled ? 260 : 640;
+      });
+      doc.querySelectorAll('.project-shot-hero img[data-academic-src]').forEach((img) => {
+        const targetSrc = enabled ? img.getAttribute('data-academic-src') : img.getAttribute('data-normal-src');
+        if (targetSrc) {
+          img.src = targetSrc;
+          img.width = enabled ? 360 : 1000;
+          img.height = enabled ? 225 : 625;
+        }
+      });
     }
     const consultancyThumb = typeof doc.getElementById === 'function' ? doc.getElementById('consultancy-video-thumb') : null;
     if (consultancyThumb) {
@@ -1167,7 +1206,7 @@ function renderProjects(doc = (typeof document !== 'undefined' ? document : null
     return;
   }
 
-  container.innerHTML = projectsData.map(buildProjectCardHtml).join('');
+  container.innerHTML = projectsData.map((item, idx) => buildProjectCardHtml(item, idx, doc)).join('');
 }
 
 /**
@@ -1304,6 +1343,9 @@ function initContactForm(doc = (typeof document !== 'undefined' ? document : nul
   if (!form || !statusEl || !submitBtn) return;
   if (form.dataset.listenerBound) return;
   form.dataset.listenerBound = 'true';
+  if (typeof form.removeAttribute === 'function') {
+    form.removeAttribute('hidden');
+  }
 
   if (win && win.location && typeof win.location.search === 'string' && win.location.search) {
     try {
@@ -1382,7 +1424,7 @@ function initContactForm(doc = (typeof document !== 'undefined' ? document : nul
         }
       }
 
-      showStatus(`[ STATUS ERR: ${msg.toUpperCase()} ]`, 'error');
+      showStatus(`Please check your details: ${msg}`, 'error');
       return;
     }
 
@@ -1395,7 +1437,7 @@ function initContactForm(doc = (typeof document !== 'undefined' ? document : nul
     isSubmitting = true;
     submitBtn.disabled = true;
     form.setAttribute('aria-busy', 'true');
-    showStatus('[ STATUS: TRANSMITTING PACKET... ]', 'sending');
+    showStatus('Sending...', 'sending');
 
     try {
       const response = await fetchWithTimeout(
@@ -1415,21 +1457,21 @@ function initContactForm(doc = (typeof document !== 'undefined' ? document : nul
       const result = await response.json();
 
       if (response.status === 200 && result.success) {
-        showStatus('[ STATUS 200: TRANSMISSION RECEIVED. THANK YOU. ]', 'success');
+        showStatus('Message sent. Thank you.', 'success');
         clearValidationErrors();
         form.reset();
       } else {
         const errorMsg = result && result.message
           ? result.message
-          : 'TRANSMISSION FAILED. PLEASE RETRY OR MESSAGE VIA BLUESKY.';
-        showStatus(`[ STATUS ERR: ${errorMsg.toUpperCase()} ]`, 'error');
+          : 'Could not send your message. Please try again or message me on Bluesky.';
+        showStatus(errorMsg, 'error');
       }
     } catch (err) {
       logEvent('error', 'CONTACT_TRANSMISSION_FAILED', 'Transmission packet failed', { error: String(err) });
       const errorMsg = err instanceof TransientNetworkError
-        ? 'TRANSMISSION TIMEOUT. PLEASE RETRY OR MESSAGE VIA BLUESKY.'
-        : 'NETWORK ANOMALY. PLEASE RETRY OR MESSAGE VIA BLUESKY.';
-      showStatus(`[ STATUS ERR: ${errorMsg} ]`, 'error');
+        ? 'Sending timed out. Please try again or message me on Bluesky.'
+        : 'Network error. Please try again or message me on Bluesky.';
+      showStatus(errorMsg, 'error');
     } finally {
       isSubmitting = false;
       submitBtn.disabled = false;
@@ -1599,6 +1641,7 @@ function initKeyboardNavigation(win = (typeof window !== 'undefined' ? window : 
     } else if (key === '6') {
       win.location.href = './contact';
     } else if (key === 't' || key === 'T') {
+      if (isAcademicMode(doc)) return;
       const themeBtn = doc.getElementById('theme-toggle');
       if (themeBtn) {
         themeBtn.click();

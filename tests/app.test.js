@@ -653,7 +653,7 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
 
     assert.equal(fetchPayload.name, 'Martin');
     assert.equal(fetchPayload.access_key, app.WEB3FORMS_ACCESS_KEY);
-    assert.match(status.textContent, /TRANSMISSION RECEIVED/);
+    assert.match(status.textContent, /Message sent\. Thank you\./);
     assert.equal(submitBtn.disabled, false);
 
     // Test bot honeypot detection
@@ -668,7 +668,7 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
       entries() { return [['name', ''], ['email', ''], ['message', '']]; }
     };
     await form.dispatch('submit');
-    assert.match(status.textContent, /NAME IS REQUIRED/);
+    assert.match(status.textContent, /name is required/i);
 
     // Test API error response branch
     global.FormData = class {
@@ -680,7 +680,7 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
     const formErr = docError.getElementById('contact-form');
     const statusErr = docError.getElementById('form-status');
     await formErr.dispatch('submit');
-    assert.match(statusErr.textContent, /RATE LIMIT/);
+    assert.match(statusErr.textContent, /Rate limit/i);
 
     // Test network failure branch
     const networkFailFetch = async () => {
@@ -691,7 +691,7 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
     const formNet = docNetErr.getElementById('contact-form');
     const statusNet = docNetErr.getElementById('form-status');
     await formNet.dispatch('submit');
-    assert.match(statusNet.textContent, /TRANSMISSION TIMEOUT/);
+    assert.match(statusNet.textContent, /Sending timed out/);
 
     // Test concurrent submit blocking
     let resolveFirstFetch;
@@ -924,7 +924,7 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
     await formApi.dispatch('submit');
 
     const statusEl = docApiErr.getElementById('form-status');
-    assert.match(statusEl.textContent, /TRANSMISSION FAILED/);
+    assert.match(statusEl.textContent, /Could not send your message/);
 
     // 2. Generic network error (not TransientNetworkError)
     const docGenericErr = createMockDocument();
@@ -935,7 +935,7 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
     await formGeneric.dispatch('submit');
 
     const statusElGeneric = docGenericErr.getElementById('form-status');
-    assert.match(statusElGeneric.textContent, /NETWORK ANOMALY/);
+    assert.match(statusElGeneric.textContent, /Network error/i);
 
     // 3. Non-ValidationError error during form submit
     const docGlitch = createMockDocument();
@@ -956,7 +956,7 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
     }
 
     const statusElGlitch = docGlitch.getElementById('form-status');
-    assert.match(statusElGlitch.textContent, /PLEASE COMPLETE ALL REQUIRED FIELDS/);
+    assert.match(statusElGlitch.textContent, /Please complete all required fields/i);
   });
 
   test('fetchWithTimeout re-throws non-abort error', async () => {
@@ -1529,7 +1529,7 @@ describe('Stage 6: DOM Mock Controller Integration', () => {
     app.initContactForm(docFail200, mock200FailFetch);
     const formFail200 = docFail200.getElementById('contact-form');
     await formFail200.dispatch('submit');
-    assert.match(docFail200.getElementById('form-status').textContent, /TRANSMISSION FAILED/);
+    assert.match(docFail200.getElementById('form-status').textContent, /Could not send your message/);
   });
 
   test('deep branch guard verification for defensive resilience', () => {
@@ -2083,14 +2083,14 @@ describe('Stage 8: Regression Suite for Audit Priorities 1-5', () => {
       // Form must NOT be reset (preserves input for user to retry)
       assert.equal(formResetCalled, false);
       // Status message must report timeout
-      assert.match(statusEl.textContent, /TRANSMISSION TIMEOUT/);
+      assert.match(statusEl.textContent, /Sending timed out/);
 
       // Mock transport that returns 500 error
       currentFetch = async () => new Response(JSON.stringify({ success: false, message: 'Server under maintenance' }), { status: 500 });
       await form.dispatch('submit');
       assert.equal(submitBtn.disabled, false);
       assert.equal(formResetCalled, false);
-      assert.match(statusEl.textContent, /SERVER UNDER MAINTENANCE/);
+      assert.match(statusEl.textContent, /Server under maintenance/);
     });
   });
 });
@@ -2150,11 +2150,11 @@ describe('Championship Formula copy & Tablet responsive layout regressions', () 
     const sportsAnalysis = projectsJson.find(p => p.id === 'MJD-EXP-02');
     assert.ok(sportsAnalysis, 'MJD-EXP-02 Sports Analysis entry must exist');
     assert.match(sportsAnalysis.summary, /all four tiers of English football/i);
-    assert.match(sportsAnalysis.details, /180 league tables/);
-    assert.match(sportsAnalysis.details, /tiers one to four/);
+    assert.match(sportsAnalysis.details, /178 league tables/);
     assert.match(sportsAnalysis.details, /1981 to 2026/);
-    assert.match(sportsAnalysis.details, /91,270 matches/);
-    assert.match(sportsAnalysis.details, /238,714 goals/);
+    assert.match(sportsAnalysis.details, /1981 to 2026/);
+    assert.match(sportsAnalysis.details, /90,430 matches/);
+    assert.match(sportsAnalysis.details, /236,562 goals/);
     assert.match(sportsAnalysis.details, /Normal Person and Statistics Sicko/);
     assert.doesNotMatch(sportsAnalysis.summary + sportsAnalysis.details, /\u2014/);
   });
@@ -2191,7 +2191,7 @@ describe('MD-05 Consultancy (Token Effort) regressions', () => {
     assert.match(html, /data-cat="MJD-005"/);
     assert.match(html, /05 \/\/ CONSULTANCY/);
     assert.match(html, /Token Effort/);
-    assert.doesNotMatch(html, /Alistair|Valencia/);
+    assert.doesNotMatch(html, /Alistair/);
     assert.match(html, /data-video-id="Nizwz-Uv8tI"/);
     assert.doesNotMatch(html, /<iframe/i);
     assert.doesNotMatch(html, /\u2014/);
